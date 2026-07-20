@@ -106,3 +106,25 @@ artifact of auto-analysis depth is an open question (see
 - `FUN_ram_0fdb` re-run under the corrected map: see the next entry added
   once complete -- with cross-references now resolving inside the same
   program, this should decompile and reverse much more completely.
+
+## Manually reviewed helper routines
+
+The first small helper batch has been checked directly against the exported
+assembly and recorded in `reversed/manual/confirmed_helpers.c`; detailed
+address-by-address evidence is in `docs/manual-reversal-notes.md`.
+
+- HD `ram:67e5` extracts the high nibble of `(HL)` and also decrements DE.
+- HD `ram:2f3d` computes the eight-bit subtraction A minus B.
+- FD `ram:2ec5` stores A through BC.
+- HD `ram:2ef9` is a one-instruction `RET` stub.
+- FD `ram:2ca5`/`ram:2caf` and HD `ram:2c74`, `ram:2cda`, `ram:51a9`,
+  `ram:52ea`, `ram:5859`, `ram:6bfb`, and `ram:6c07` are small wrappers
+  that load literal register arguments before calling or tail-jumping to a
+  shared routine.
+- HD `ram:7159` copies A to B and returns; Ghidra's `void (void)` signature
+  hides that register output.
+
+Names and C prototypes remain provisional because Ghidra reports an unknown
+calling convention for the raw Z80 programs. The next high-value candidates
+for deeper manual or `auto-re-agent` work are HD `ram:0ff0`, `ram:2b17`,
+`ram:2c9b`, `ram:2cea`, and `ram:4433`, plus FD `ram:2a38` and `ram:2ed7`.
