@@ -1,0 +1,218 @@
+{
+  "address": "ram:5bd2",
+  "name": "FUN_ram_5bd2",
+  "signature": "undefined FUN_ram_5bd2(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_5bd2(void)\n\n{\n  byte bVar1;\n  undefined2 in_stack_00000000;\n  \n  bVar1 = (char)((ushort)in_stack_00000000 >> 8) * '\\x02';\n  FUN_ram_5930(-(&DAT_ram_3a65)[bVar1],CONCAT11((char)((ushort)(&DAT_ram_3a65 + bVar1) >> 8),0x92));\n  FUN_ram_5930((&DAT_ram_3a66)[bVar1],CONCAT11((char)((ushort)(&DAT_ram_3a66 + bVar1) >> 8),0x90));\n  FUN_ram_5930(0x91);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:2ec4",
+      "name": "FUN_ram_2ec4",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:5930",
+      "name": "FUN_ram_5930"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x5bd3, 137, 0)",
+      "address": "ram:5bd3",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(stack, 0x0, 2)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bd3, 228, 1)",
+      "address": "ram:5bd3",
+      "opcode": "INT_MULT",
+      "output": "(unique, 0x1000002d, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bd6, 196, 2)",
+      "address": "ram:5bd6",
+      "opcode": "INT_ZEXT",
+      "output": "(register, 0x4, 2)",
+      "inputs": [
+        "(unique, 0x1000002d, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bda, 57, 3)",
+      "address": "ram:5bda",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x4, 2)",
+        "(const, 0x3a65, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bdb, 58, 4)",
+      "address": "ram:5bdb",
+      "opcode": "LOAD",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bdd, 83, 5)",
+      "address": "ram:5bdd",
+      "opcode": "INT_MULT",
+      "output": "(unique, 0x31b00, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0xff, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be0, 202, 6)",
+      "address": "ram:5be0",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x7, 1)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be0, 203, 7)",
+      "address": "ram:5be0",
+      "opcode": "PIECE",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x7, 1)",
+        "(const, 0x92, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be2, 97, 8)",
+      "address": "ram:5be2",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5930, 8)",
+        "(unique, 0x31b00, 1)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be6, 100, 9)",
+      "address": "ram:5be6",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x4, 2)",
+        "(const, 0x3a66, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be7, 101, 10)",
+      "address": "ram:5be7",
+      "opcode": "LOAD",
+      "output": "(register, 0x2, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be8, 204, 11)",
+      "address": "ram:5be8",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x7, 1)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5be8, 205, 12)",
+      "address": "ram:5be8",
+      "opcode": "PIECE",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x7, 1)",
+        "(const, 0x90, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bea, 105, 13)",
+      "address": "ram:5bea",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5930, 8)",
+        "(register, 0x2, 1)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bef, 107, 14)",
+      "address": "ram:5bef",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5930, 8)",
+        "(const, 0x91, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5bef, 108, 15)",
+      "address": "ram:5bef",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:5bd2",
+      "stop": "ram:5bef",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:5bd2  POP AF",
+    "ram:5bd3  ADD A,A",
+    "ram:5bd4  LD D,0x0",
+    "ram:5bd6  LD E,A",
+    "ram:5bd7  LD HL,0x3a65",
+    "ram:5bda  ADD HL,DE",
+    "ram:5bdb  LD A,(HL)",
+    "ram:5bdc  PUSH HL",
+    "ram:5bdd  NEG",
+    "ram:5bdf  LD C,A",
+    "ram:5be0  LD L,0x92",
+    "ram:5be2  CALL 0x5930",
+    "ram:5be5  POP HL",
+    "ram:5be6  INC HL",
+    "ram:5be7  LD C,(HL)",
+    "ram:5be8  LD L,0x90",
+    "ram:5bea  CALL 0x5930",
+    "ram:5bed  LD L,0x91",
+    "ram:5bef  JP 0x5930"
+  ]
+}

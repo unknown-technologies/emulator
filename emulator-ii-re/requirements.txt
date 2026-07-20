@@ -1,0 +1,2 @@
+ghidra-ai-bridge[headless]>=0.2.0
+auto-re-agent>=0.2.0

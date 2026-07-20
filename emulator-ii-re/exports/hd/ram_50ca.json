@@ -1,0 +1,131 @@
+{
+  "address": "ram:50ca",
+  "name": "FUN_ram_50ca",
+  "signature": "undefined FUN_ram_50ca(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_50ca(char param_1,undefined2 param_2)\n\n{\n  param_1 = param_1 + (char)((ushort)param_2 >> 8);\n  if (param_1 != '\\0') {\n    FUN_ram_719b(param_1);\n    return;\n  }\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:810e",
+      "name": "FUN_ram_810e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:719b",
+      "name": "FUN_ram_719b"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x50ca, 23, 1)",
+      "address": "ram:50ca",
+      "opcode": "INT_ADD",
+      "output": "(unique, 0x1a400, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(register, 0x3, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x50ca, 25, 2)",
+      "address": "ram:50ca",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x0, 1)",
+      "inputs": [
+        "(unique, 0x1a400, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x50ca, 158, 0)",
+      "address": "ram:50ca",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x3, 1)",
+      "inputs": [
+        "(register, 0x2, 2)",
+        "(const, 0x1, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x50cb, 35, 3)",
+      "address": "ram:50cb",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x715c, 1)",
+        "(unique, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x50ce, 36, 0)",
+      "address": "ram:50ce",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x719b, 8)",
+        "(unique, 0x1a400, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x50ce, 37, 1)",
+      "address": "ram:50ce",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x7164, 109, 0)",
+      "address": "ram:7164",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:50ca",
+      "stop": "ram:50cb",
+      "out": [
+        2,
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:715c",
+      "stop": "ram:7164",
+      "out": [],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:50ce",
+      "stop": "ram:50ce",
+      "out": [],
+      "in": [
+        0
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:50ca  ADD A,B",
+    "ram:50cb  JP Z,0x715c",
+    "ram:50ce  JP 0x719b"
+  ]
+}

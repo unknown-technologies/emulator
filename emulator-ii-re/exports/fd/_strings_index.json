@@ -1,0 +1,35 @@
+{
+  "null": [
+    "ram:3851"
+  ],
+  "preset": [
+    "ram:3851"
+  ],
+  "mabyted$": [
+    "ram:42a6"
+  ],
+  "seq": [
+    "ram:a2bc"
+  ],
+  "define": [
+    "ram:a2bc"
+  ],
+  "[1-4]": [
+    "ram:a2bc"
+  ],
+  "erase": [
+    "ram:a7f5"
+  ],
+  "prese": [
+    "ram:a7f5"
+  ],
+  "macintosh": [
+    "ram:b739"
+  ],
+  "continue?": [
+    "ram:d0c5"
+  ],
+  "[y/n]": [
+    "ram:d0c5"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "ram:387c": {
+    "address": "ram:387c",
+    "value": "NULL PRESET ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:a2bc": {
+    "address": "ram:a2bc",
+    "value": "Seq Define [1-4]\r",
+    "length": 17,
+    "type": "string",
+    "references": []
+  },
+  "ram:a7f5": {
+    "address": "ram:a7f5",
+    "value": "Erase Prese",
+    "length": 11,
+    "type": "string",
+    "references": []
+  },
+  "ram:b754": {
+    "address": "ram:b754",
+    "value": "Macintosh",
+    "length": 9,
+    "type": "string",
+    "references": []
+  },
+  "ram:d0c5": {
+    "address": "ram:d0c5",
+    "value": "Continue?  [Y/N]",
+    "length": 16,
+    "type": "string",
+    "references": []
+  },
+  "ram:ecc5": {
+    "address": "ram:ecc5",
+    "value": "Continue?  [Y/N]",
+    "length": 16,
+    "type": "string",
+    "references": []
+  }
+}

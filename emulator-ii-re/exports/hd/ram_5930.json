@@ -1,0 +1,80 @@
+{
+  "address": "ram:5930",
+  "name": "FUN_ram_5930",
+  "signature": "undefined FUN_ram_5930(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_5930(void)\n\n{\n  do {\n                    /* WARNING: Do nothing block with infinite loop */\n  } while( true );\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:5bd2",
+      "name": "FUN_ram_5bd2",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5bd2",
+      "name": "FUN_ram_5bd2",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5859",
+      "name": "FUN_ram_5859",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5bd2",
+      "name": "FUN_ram_5bd2",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5859",
+      "name": "FUN_ram_5859",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x5933, 2, 0)",
+      "address": "ram:5933",
+      "opcode": "BRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5930, 1)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:5930",
+      "stop": "ram:5930",
+      "out": [
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:5930",
+      "stop": "ram:5933",
+      "out": [
+        1
+      ],
+      "in": [
+        1,
+        0
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:5930  LD C,A",
+    "ram:5931  LD L,0x1e",
+    "ram:5933  JP 0x5930"
+  ]
+}

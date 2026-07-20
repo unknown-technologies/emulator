@@ -1,0 +1,105 @@
+{
+  "address": "ram:2b58",
+  "name": "FUN_ram_2b58",
+  "signature": "undefined FUN_ram_2b58(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2b58(char param_1)\n\n{\n  undefined2 uVar1;\n  \n  uVar1 = 0x536a;\n  FUN_ram_2a38(param_1 * '\\x05');\n  FUN_ram_0fed(uVar1);\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:2a38",
+      "name": "FUN_ram_2a38"
+    },
+    {
+      "addr": "ram:0fed",
+      "name": "FUN_ram_0fed"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2b5b, 134, 0)",
+      "address": "ram:2b5b",
+      "opcode": "INT_MULT",
+      "output": "(unique, 0x10000010, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x5, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2b5c, 100, 1)",
+      "address": "ram:2b5c",
+      "opcode": "COPY",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x536a, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2b5f, 103, 3)",
+      "address": "ram:2b5f",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2a38, 8)",
+        "(unique, 0x10000010, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2b5f, 126, 2)",
+      "address": "ram:2b5f",
+      "opcode": "INDIRECT",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x67, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2b67, 109, 4)",
+      "address": "ram:2b67",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfed, 8)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2b67, 110, 5)",
+      "address": "ram:2b67",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2b58",
+      "stop": "ram:2b67",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2b58  LD B,A",
+    "ram:2b59  ADD A,A",
+    "ram:2b5a  ADD A,A",
+    "ram:2b5b  ADD A,B",
+    "ram:2b5c  LD HL,0x536a",
+    "ram:2b5f  CALL 0x2a38",
+    "ram:2b62  PUSH HL",
+    "ram:2b63  POP IY",
+    "ram:2b65  LD B,0x5",
+    "ram:2b67  JP 0x0fed"
+  ]
+}

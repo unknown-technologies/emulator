@@ -1,0 +1,59 @@
+{
+  "address": "ram:2a3f",
+  "name": "FUN_ram_2a3f",
+  "signature": "undefined FUN_ram_2a3f(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2a3f(void)\n\n{\n  FUN_ram_2ca5();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:0008",
+      "name": "RST1",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2ca5",
+      "name": "FUN_ram_2ca5"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2a3f, 2, 0)",
+      "address": "ram:2a3f",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2ca5, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2a42, 5, 1)",
+      "address": "ram:2a42",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2a3f",
+      "stop": "ram:2a42",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2a3f  CALL 0x2ca5",
+    "ram:2a42  RET"
+  ]
+}

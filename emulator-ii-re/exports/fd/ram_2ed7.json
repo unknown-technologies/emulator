@@ -1,0 +1,58 @@
+{
+  "address": "ram:2ed7",
+  "name": "FUN_ram_2ed7",
+  "signature": "undefined FUN_ram_2ed7(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2ed7(void)\n\n{\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:5962",
+      "name": "FUN_ram_5962",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:2caf",
+      "name": "FUN_ram_2caf",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:2ca5",
+      "name": "FUN_ram_2ca5",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2edb, 8, 0)",
+      "address": "ram:2edb",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2ed7",
+      "stop": "ram:2edb",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2ed7  LD E,(HL)",
+    "ram:2ed8  INC HL",
+    "ram:2ed9  LD D,(HL)",
+    "ram:2eda  EX DE,HL",
+    "ram:2edb  RET"
+  ]
+}

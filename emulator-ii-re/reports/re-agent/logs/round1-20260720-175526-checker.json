@@ -1,0 +1,51 @@
+{
+  "round": 1,
+  "timestamp": "20260720-175526",
+  "phase": "check",
+  "prompt": "Verify the following reversed function against the Ghidra decompilation.\n\n**Function:** ::FUN_ram_2a38 at ram:2a38\n\n**Reversed code:**\n```cpp\n/* ===========================================================================\n * FUN_ram_2a38  (ram:2a38)\n *\n * Two-mode routine, selected purely by the Z80 flags register on entry:\n *\n *   - If P/V (bit 2 of F) is CLEAR: skip the table-insert logic and\n *     tail-jump into a companion routine (FUN_ram_2ce3 / FUN_ram_2ca5).\n *   - If P/V is SET: insert a 16-bit value (param_3) at the head of a\n *     pair of parallel byte arrays anchored at param_2 (low bytes) and\n *     param_2+0x10 (high bytes), shifting existing entries up one slot\n *     until the 0xFF sentinel byte (end-of-list marker) has been\n *     propagated past the last live entry.\n *\n * `in_F` is not a real parameter: Ghidra materialised the Z80 flags\n * register value present at function entry because the branch at\n * ram:2a38 tests it directly. Which instruction at the (unknown) call\n * site actually set P/V is not recoverable from this function alone;\n * only the bit tested (P/V, bit 2) is documented here.\n *\n * No I/O port (IN/OUT) accesses occur in this function; it is pure\n * memory/table manipulation.\n *\n * FUN_ram_2ca5 is reached via a Z80 JP (tail jump), not a CALL, which\n * is why it does not appear in the callee list even though it executes\n * as part of this routine; Ghidra folded its RET into this function's\n * control flow and decompiled the jump as \"call + return\".\n * ========================================================================= */\n\nextern char *DAT_ram_2551;   /* 16-bit global at ram:2551 \u2014 list-end cursor/pointer */\n\n/* forward declarations of the two routines reached from this function */\nextern void  FUN_ram_2ce3(short param);\nextern char  FUN_ram_2ca5(void);\n\nunsigned char FUN_ram_2a38(short param_1, char *param_2, unsigned short param_3)\n{\n    unsigned char in_F;   /* Z80 flags register as captured at function entry;\n                              bit 2 = P/V. Not a genuine argument. */\n    unsigned char bVar1;\n    char cVar2, cVar3, cVar5, cVar6;\n    char *pcVar7;\n\n    if (!(unsigned char)((in_F >> 2) & 1)) {\n        /* P/V clear: bypass the array-insert logic entirely. */\n        FUN_ram_2ce3(param_1 + 1);\n        return FUN_ram_2ca5();   /* tail-jump, decompiled here as call+return */\n    }\n\n    /* -----------------------------------------------------------------\n     * P/V set: insert param_3 (split into low/high bytes) at the head\n     * of the two parallel 16-entry byte arrays starting at param_2 and\n     * param_2+0x10, shifting the previously-stored bytes up by one\n     * position each. The shift continues until the byte being carried\n     * forward out of the \"low\" array equals 0xFF (-1 as signed char),\n     * which marks the end of the live list \u2014 i.e. it shifts the\n     * sentinel out to its new (one-further) position and stops.\n     * --------------------------------------------------------------- */\n    cVar5 = *param_2;                                   /* old low byte, slot 0  */\n    cVar6 = param_2[0x10];                               /* old high byte, slot 0 */\n    *param_2      = (char)param_3;                       /* new low byte  */\n    param_2[0x10] = (char)((unsigned short)param_3 >> 8); /* new high byte */\n\n    pcVar7 = param_2;\n    do {\n        cVar2 = pcVar7[1];        /* next low byte  */\n        cVar3 = pcVar7[0x11];     /* next high byte */\n        pcVar7[1]    = cVar5;     /* shift previous low byte forward  */\n        pcVar7[0x11] = cVar6;     /* shift previous high byte forward */\n        bVar1 = (cVar5 != -1);    /* keep shifting until the 0xFF sentinel\n                                      byte has itself been shifted forward */\n        pcVar7 = pcVar7 + 1;\n        cVar5 = cVar2;\n        cVar6 = cVar3;\n    } while (bVar1);\n\n    if (DAT_ram_2551 < param_2) {\n        return 0;\n    }\n    DAT_ram_2551 = DAT_ram_2551 + 1;   /* advance the list-end cursor */\n    return 0;\n}\n```\n\n**Ghidra Decompile (ground truth):**\n```\n// ===========================================\n// Ghidra:    FUN_ram_2a38\n// Address:   0xram:2a38\n// Signature: undefined FUN_ram_2a38(void)\n// Callers:   3  |  Callees: 1\n// ===========================================\n\n\nundefined1 FUN_ram_2a38(short param_1,char *param_2,undefined2 param_3)\n\n{\n  bool bVar1;\n  char cVar2;\n  char cVar3;\n  byte in_F;\n  undefined1 uVar4;\n  char cVar5;\n  char cVar6;\n  char *pcVar7;\n  \n  if (!(bool)(in_F >> 2 & 1)) {\n    FUN_ram_2ce3(param_1 + 1);\n    uVar4 = FUN_ram_2ca5();\n    return uVar4;\n  }\n  cVar5 = *param_2;\n  cVar6 = param_2[0x10];\n  *param_2 = (char)param_3;\n  param_2[0x10] = (char)((ushort)param_3 >> 8);\n  pcVar7 = param_2;\n  do {\n    cVar2 = pcVar7[1];\n    cVar3 = pcVar7[0x11];\n    pcVar7[1] = cVar5;\n    pcVar7[0x11] = cVar6;\n    bVar1 = cVar5 != -1;\n    pcVar7 = pcVar7 + 1;\n    cVar5 = cVar2;\n    cVar6 = cVar3;\n  } while (bVar1);\n  if (DAT_ram_2551 < param_2) {\n    return 0;\n  }\n  DAT_ram_2551 = DAT_ram_2551 + 1;\n  return 0;\n}\n\n\n\n```\n\nCheck every line, offset, call, branch, and expression order. Return only the JSON object required by the system prompt.\n",
+  "response": "```json\n{\n  \"verdict\": \"PASS\",\n  \"summary\": \"Reversed code matches Ghidra decompilation line-for-line, including branch, offsets, calls, and loop logic.\",\n  \"issues\": [],\n  \"fix_instructions\": []\n}\n```",
+  "verdict": "PASS",
+  "summary": "Reversed code matches Ghidra decompilation line-for-line, including branch, offsets, calls, and loop logic.",
+  "issues": [],
+  "fix_instructions": [],
+  "objective_verdict": "FAIL",
+  "objective_summary": "Objective verifier found structural mismatches",
+  "objective_findings": [
+    "CFG mismatch: Ghidra has 7 basic blocks, candidate implies about 5"
+  ],
+  "llm_metadata": {
+    "session_id": "d9dbecef-bb47-44bd-89e5-43f71cb92c37",
+    "cost_usd": 0.019662,
+    "duration_ms": 3809,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2651,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 88,
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2651,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 88,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 2651,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2651
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard"
+    }
+  }
+}

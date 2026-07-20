@@ -1,0 +1,186 @@
+{
+  "address": "ram:6d7d",
+  "name": "FUN_ram_6d7d",
+  "signature": "undefined FUN_ram_6d7d(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_6d7d(undefined2 param_1)\n\n{\n  byte *pbVar1;\n  \n  pbVar1 = (byte *)CONCAT11((char)((ushort)param_1 >> 8),0xc6);\n  *pbVar1 = *pbVar1 & 0xfd;\n  func_0x62ba((undefined1)DAT_ram_243a);\n  FUN_ram_2b17();\n  FUN_ram_6d77();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:8024",
+      "name": "FUN_ram_8024",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2b17",
+      "name": "FUN_ram_2b17"
+    },
+    {
+      "addr": "ram:6d77",
+      "name": "FUN_ram_6d77"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x6d7d, 32, 0)",
+      "address": "ram:6d7d",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x7, 1)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d7d, 33, 1)",
+      "address": "ram:6d7d",
+      "opcode": "PIECE",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x7, 1)",
+        "(const, 0xc6, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d7f, 4, 2)",
+      "address": "ram:6d7f",
+      "opcode": "LOAD",
+      "output": "(unique, 0x4d800, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d7f, 5, 3)",
+      "address": "ram:6d7f",
+      "opcode": "INT_AND",
+      "output": "(unique, 0x4d800, 1)",
+      "inputs": [
+        "(unique, 0x4d800, 1)",
+        "(const, 0xfd, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d7f, 6, 5)",
+      "address": "ram:6d7f",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)",
+        "(unique, 0x4d800, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d7f, 43, 4)",
+      "address": "ram:6d7f",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x243a, 1)",
+      "inputs": [
+        "(ram, 0x243a, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d84, 10, 7)",
+      "address": "ram:6d84",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x62ba, 8)",
+        "(ram, 0x243a, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d84, 39, 6)",
+      "address": "ram:6d84",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x243a, 1)",
+      "inputs": [
+        "(ram, 0x243a, 1)",
+        "(const, 0xa, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d87, 13, 9)",
+      "address": "ram:6d87",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2b17, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d87, 40, 8)",
+      "address": "ram:6d87",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x243a, 1)",
+      "inputs": [
+        "(ram, 0x243a, 1)",
+        "(const, 0xd, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d8a, 14, 11)",
+      "address": "ram:6d8a",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x6d77, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d8a, 15, 13)",
+      "address": "ram:6d8a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d8a, 41, 10)",
+      "address": "ram:6d8a",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x243a, 1)",
+      "inputs": [
+        "(ram, 0x243a, 1)",
+        "(const, 0xe, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6d8a, 42, 12)",
+      "address": "ram:6d8a",
+      "opcode": "COPY",
+      "output": "(ram, 0x243a, 1)",
+      "inputs": [
+        "(ram, 0x243a, 1)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:6d7d",
+      "stop": "ram:6d8a",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:6d7d  LD L,0xc6",
+    "ram:6d7f  RES 0x1,(HL)",
+    "ram:6d81  LD A,(0x243a)",
+    "ram:6d84  CALL 0x62ba",
+    "ram:6d87  CALL 0x2b17",
+    "ram:6d8a  JP 0x6d77"
+  ]
+}

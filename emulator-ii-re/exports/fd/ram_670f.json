@@ -1,0 +1,82 @@
+{
+  "address": "ram:670f",
+  "name": "FUN_ram_670f",
+  "signature": "undefined FUN_ram_670f(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_670f(char param_1)\n\n{\n  FUN_ram_5907(param_1 * '\\x02',0x1b);\n  FUN_ram_5a51();\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:5907",
+      "name": "FUN_ram_5907"
+    },
+    {
+      "addr": "ram:5a51",
+      "name": "FUN_ram_5a51"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x670f, 61, 0)",
+      "address": "ram:670f",
+      "opcode": "INT_MULT",
+      "output": "(unique, 0x1000000c, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6715, 38, 1)",
+      "address": "ram:6715",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5907, 8)",
+        "(unique, 0x1000000c, 1)",
+        "(const, 0x1b, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6718, 39, 2)",
+      "address": "ram:6718",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5a51, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6718, 40, 3)",
+      "address": "ram:6718",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:670f",
+      "stop": "ram:6718",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:670f  ADD A,A",
+    "ram:6710  LD C,A",
+    "ram:6711  LD L,0x1b",
+    "ram:6713  LD B,0xf",
+    "ram:6715  CALL 0x5907",
+    "ram:6718  JP 0x5a51"
+  ]
+}

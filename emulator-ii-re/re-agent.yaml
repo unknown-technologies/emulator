@@ -1,0 +1,88 @@
+# auto-re-agent config. Default target matches ghidra-bridge.yaml (the
+# floppy OS image, EMUIIOS31.E2O). See README.md for how the two configs
+# relate and how to point both at the hard-disk image instead.
+project_profile:
+  name: "emulator-ii-os"
+  language_standard: "ANSI C (documentation-style reconstruction of 1984 Z80 firmware; not compiled)"
+  prompt_rules:
+    - "This is undocumented 1984 E-mu Emulator II sampler OS firmware with no reference source; there is nothing to match against, only evidence to explain"
+    - "Preserve exact register-level behavior implied by the Z80 assembly/decompilation; do not invent higher-level semantics that aren't supported by evidence"
+    - "Use descriptive names only when justified by referenced strings, I/O port numbers, or call patterns; otherwise keep addr_XXXX-style placeholders"
+    - "Note I/O port accesses (IN/OUT) explicitly in comments since they likely address the floppy controller, DAC, keyboard/front-panel, or MIDI UART"
+    - "If the evidence is genuinely ambiguous, say so in a comment rather than guessing confidently"
+  hook_patterns: []
+  stub_patterns: []
+  stub_markers: []
+  stub_call_prefix: "__re_agent_no_stub_prefix__"
+  class_macro: ""
+  source_root: "reversed"
+  source_extensions: [".c", ".h"]
+  hooks_csv: null
+
+llm:
+  provider: "claude-cli"
+  model: "sonnet"
+  cli_path: "claude"
+  effort: "high"
+  max_budget_usd: 2.0
+  max_tokens: 4096
+  temperature: 0.0
+  timeout_s: 1800
+
+# Uncomment to use a different provider/model for the independent checker
+# pass, e.g. an OpenAI-compatible model or the Codex CLI:
+# agents:
+#   checker:
+#     provider: "codex"
+#     model: "gpt-5.4"
+
+backend:
+  type: "ghidra-bridge"
+  cli_path: "ghidra-bridge"
+  timeout_s: 45
+
+parity:
+  enabled: true
+  call_count_warn_diff: 3
+  inline_wrapper_autoskip: true
+  cache_dir: ".cache/re-agent-parity"
+
+orchestrator:
+  max_review_rounds: 3
+  max_functions_per_class: 10
+  objective_verifier_enabled: true
+  objective_call_count_tolerance: 3
+  objective_control_flow_tolerance: 2
+  investigation_enabled: true
+  max_investigations: 6
+  selection_strategy: "dependency-order"
+  max_attempts_per_function: 2
+
+# There is no reference implementation to build or test this firmware
+# against -- we ARE originating the source, not matching an existing one --
+# so build/test validation gates are off. Every result's
+# "Candidate validation" will read UNKNOWN; treat parity + checker PASS as
+# the real signal instead.
+validation:
+  enabled: false
+  copy_project: false
+  project_root: "."
+  build_commands: []
+  test_commands: []
+  runtime_commands: []
+  require_build: false
+  require_tests: false
+  require_runtime: false
+  require_verified: false
+  trust_configured_commands: false
+  parity_fail_on_red: true
+  parity_fail_on_yellow: false
+  command_timeout_s: 900
+  working_directory: "."
+  keep_project_copy: false
+
+output:
+  report_dir: "reports/re-agent"
+  log_dir: "reports/re-agent/logs"
+  session_file: "re-agent-progress.json"
+  format: "json"
