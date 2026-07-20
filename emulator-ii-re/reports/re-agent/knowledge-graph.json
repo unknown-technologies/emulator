@@ -20,7 +20,48 @@
       ],
       "callees": [],
       "kind": "function"
+    },
+    "function:00002a38": {
+      "address": "ram:2a38",
+      "name": "FUN_ram_2a38",
+      "signature": "undefined FUN_ram_2a38(void)",
+      "calling_convention": "unknown",
+      "callers": [
+        {
+          "addr": "ram:793e",
+          "name": "FUN_ram_793e",
+          "ref_type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "addr": "ram:3891",
+          "name": "FUN_ram_3891",
+          "ref_type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "addr": "ram:2b58",
+          "name": "FUN_ram_2b58",
+          "ref_type": "UNCONDITIONAL_CALL"
+        }
+      ],
+      "callees": [
+        {
+          "addr": "ram:2ce3",
+          "name": "FUN_ram_2ce3"
+        }
+      ],
+      "kind": "function"
+    },
+    "function:00002ce3": {
+      "addr": "ram:2ce3",
+      "name": "FUN_ram_2ce3",
+      "kind": "function"
     }
   },
-  "edges": []
+  "edges": [
+    {
+      "source": "function:00002a38",
+      "target": "function:00002ce3",
+      "relation": "calls"
+    }
+  ]
 }
