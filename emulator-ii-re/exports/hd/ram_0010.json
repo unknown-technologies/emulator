@@ -1,0 +1,119 @@
+{
+  "address": "ram:0010",
+  "name": "RST2",
+  "signature": "undefined RST2(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid RST2(void)\n\n{\n  byte in_F;\n  \n  if ((bool)(in_F >> 6 & 1)) {\n    FUN_ram_00ce();\n  }\n  func_0x0fe7(0x2a,0x2a1e);\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:00ce",
+      "name": "FUN_ram_00ce"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x10, 0, 0)",
+      "address": "ram:0010",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0xd400, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x10, 1, 1)",
+      "address": "ram:0010",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xd600, 1)",
+      "inputs": [
+        "(unique, 0xd400, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x10, 3, 2)",
+      "address": "ram:0010",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x13, 1)",
+        "(unique, 0xd600, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x10, 6, 0)",
+      "address": "ram:0010",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xce, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x1a, 11, 0)",
+      "address": "ram:001a",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfe7, 8)",
+        "(const, 0x2a, 1)",
+        "(const, 0x2a1e, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x1a, 12, 1)",
+      "address": "ram:001a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:0010",
+      "stop": "ram:0010",
+      "out": [
+        2,
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:0010",
+      "stop": "ram:0010",
+      "out": [
+        2
+      ],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:0014",
+      "stop": "ram:001a",
+      "out": [],
+      "in": [
+        0,
+        1
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:0010  CALL Z,0x00ce",
+    "ram:0013  NOP",
+    "ram:0014  LD E,0x2a"
+  ]
+}

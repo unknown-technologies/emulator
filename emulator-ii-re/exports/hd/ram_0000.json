@@ -1,0 +1,48 @@
+{
+  "address": "ram:0000",
+  "name": "RST0",
+  "signature": "undefined RST0(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": true,
+  "decompiled": "\nvoid RST0(void)\n\n{\n  func_0x0fe7(0x2a1e);\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x1a, 4, 0)",
+      "address": "ram:001a",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfe7, 8)",
+        "(const, 0x2a1e, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x1a, 5, 1)",
+      "address": "ram:001a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:0000",
+      "stop": "ram:001a",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:0000  JR 0x0016"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "address": "ram:7324",
+  "name": "FUN_ram_7324",
+  "signature": "undefined FUN_ram_7324(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_7324(void)\n\n{\n  FUN_ram_6d7d(0x9932);\n  FUN_ram_5ee3();\n  FUN_ram_2b17();\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x8074, 5, 0)",
+      "address": "ram:8074",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x6d7d, 8)",
+        "(const, 0x9932, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x8077, 8, 1)",
+      "address": "ram:8077",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5ee3, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x807a, 9, 2)",
+      "address": "ram:807a",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2b17, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x807a, 10, 3)",
+      "address": "ram:807a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:7324",
+      "stop": "ram:807a",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:7324  LD HL,0x7c2a",
+    "ram:7327  JP 0x8071"
+  ]
+}

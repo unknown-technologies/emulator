@@ -1,19 +1,18 @@
 # Active ghidra-bridge target. auto-re-agent shells out to `ghidra-bridge`
 # with no --config flag, so it auto-discovers *this* file from the current
 # directory (see ghidra-ai-bridge's CONFIG_FILENAMES search). This points at
-# the MAIN segment of the floppy-OS image (EMUIIOS31FD_main.bin), which has
-# by far the richest function set of the 4 imported programs (83 functions,
-# readable preset-name strings, real control flow) -- see
-# docs/memory-map-hypothesis.md for why there are 4 programs at all.
+# the floppy OS image (EMUIIOS31.E2O), the whole 65536-byte addressable
+# image (not a partial segment -- see docs/memory-map-hypothesis.md for why
+# there's only one program per image, after an earlier, wrong 2-segment
+# split was corrected).
 #
-# To work against a different program instead, copy one of
-# config/ghidra-bridge.*.yaml over this file (or pass its path via
-# `ghidra-bridge --config ...` / re-agent's backend cli_path wrapper).
+# To work against the hard-disk image instead, copy config/ghidra-bridge.hd.yaml
+# over this file (or pass its path via `ghidra-bridge --config ...`).
 ghidra:
   install_dir: "" # filled in from .ghidra-install-dir by scripts/export_evidence.sh; not needed for query-only use since exports/ is already checked in
   project_dir: "work/project"
   project_name: "EmulatorII"
-  program_name: "EMUIIOS31FD_main.bin"
+  program_name: "EMUIIOS31.E2O"
 
 paths:
-  export_dir: "exports/main_fd"
+  export_dir: "exports/fd"

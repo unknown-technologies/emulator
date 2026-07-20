@@ -1,0 +1,1319 @@
+{
+  "address": "ram:38bc",
+  "name": "FUN_ram_38bc",
+  "signature": "undefined FUN_ram_38bc(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_ram_38bc(undefined1 param_1,byte *param_2,undefined1 *param_3)\n\n{\n  byte in_F;\n  byte bVar1;\n  ushort uVar2;\n  char cVar3;\n  short sVar4;\n  short *psVar5;\n  short sVar6;\n  \n  if ((in_F >> 6 & 1) != 0) {\n    uVar2 = (ushort)*param_2;\n    psVar5 = (short *)register0x44;\n    if ((in_F >> 6 & 1) == 0) goto LAB_ram_38e6;\n    if ((in_F >> 6 & 1) != 0) {\n      param_3 = &DAT_ram_86b8;\n      sVar6 = -0x7816;\n      uVar2 = 0x832;\n      param_2 = &DAT_ram_869a;\n      while( true ) {\n        *(byte **)((short)register0x44 + -2) = param_2;\n        *(ushort *)((short)register0x44 + -4) = uVar2;\n        psVar5 = (short *)((short)register0x44 + -6);\n        *(short *)((short)register0x44 + -6) = sVar6;\n        sRam62b8 = sVar6 + 0x7a;\nLAB_ram_38e6:\n        register0x44 = (BADSPACEBASE *)(psVar5 + 1);\n        bVar1 = *param_2;\n        if (bVar1 != 0) break;\n        param_3 = param_3 + 0x1e9;\n        sVar6 = *psVar5 + 0x1e9;\n        register0x44 = (BADSPACEBASE *)(psVar5 + 3);\n        param_2 = (byte *)(psVar5[2] + 1);\n        cVar3 = (char)((ushort)psVar5[1] >> 8) + -1;\n        uVar2 = CONCAT11(cVar3,(char)psVar5[1]);\n        if (cVar3 == '\\0') {\n          return;\n        }\n      }\n      sVar6 = -0x66d0;\n      *psVar5 = 0x38fc;\n      cVar3 = FUN_ram_2a38(bVar1 * '\\x02',uVar2);\n      sVar4 = CONCAT11(*(char *)(sVar6 + 1),cVar3);\n      if (cVar3 == '\\0' && *(char *)(sVar6 + 1) == '\\0') {\n        param_2 = (byte *)0x6071;\n        param_1 = 0;\n      }\n      else {\n        *psVar5 = sVar4;\n        param_1 = 0xff;\n        if ((*(byte *)(sVar4 + 0x18) & 1) != 0) {\n          param_1 = *(undefined1 *)(sVar4 + 0x17);\n        }\n        param_2 = (byte *)*psVar5;\n        register0x44 = (BADSPACEBASE *)(psVar5 + 1);\n      }\n    }\n  }\n  *param_3 = param_1;\n  _DAT_ram_24ea = param_2 + 0x25;\n  *(undefined2 *)((short)register0x44 + -2) = 0x612a;\n  *(byte **)((short)register0x44 + -4) = _DAT_ram_24ea;\n  FUN_ram_5f2b(param_3 + 1);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:0ff0",
+      "name": "FUN_ram_0ff0",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2a38",
+      "name": "FUN_ram_2a38"
+    },
+    {
+      "addr": "ram:5f2b",
+      "name": "FUN_ram_5f2b"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x38be, 2, 0)",
+      "address": "ram:38be",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0xe800, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38be, 3, 1)",
+      "address": "ram:38be",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xe900, 1)",
+      "inputs": [
+        "(unique, 0xe800, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38be, 4, 2)",
+      "address": "ram:38be",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0xeb00, 1)",
+      "inputs": [
+        "(unique, 0xe900, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38be, 5, 3)",
+      "address": "ram:38be",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3906, 1)",
+        "(unique, 0xeb00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c2, 8, 0)",
+      "address": "ram:38c2",
+      "opcode": "LOAD",
+      "output": "(register, 0x2, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c3, 601, 1)",
+      "address": "ram:38c3",
+      "opcode": "INT_ZEXT",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(register, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c4, 10, 2)",
+      "address": "ram:38c4",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0xe800, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c4, 11, 3)",
+      "address": "ram:38c4",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xe900, 1)",
+      "inputs": [
+        "(unique, 0xe800, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c4, 12, 4)",
+      "address": "ram:38c4",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0xeb00, 1)",
+      "inputs": [
+        "(unique, 0xe900, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c4, 13, 5)",
+      "address": "ram:38c4",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38e6, 1)",
+        "(unique, 0xeb00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c6, 14, 0)",
+      "address": "ram:38c6",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0xe800, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c6, 15, 1)",
+      "address": "ram:38c6",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xe900, 1)",
+      "inputs": [
+        "(unique, 0xe800, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c6, 16, 2)",
+      "address": "ram:38c6",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0xeb00, 1)",
+      "inputs": [
+        "(unique, 0xe900, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38c6, 17, 3)",
+      "address": "ram:38c6",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3906, 1)",
+        "(unique, 0xeb00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38cc, 20, 0)",
+      "address": "ram:38cc",
+      "opcode": "COPY",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(const, 0x86b8, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d0, 21, 1)",
+      "address": "ram:38d0",
+      "opcode": "COPY",
+      "output": "(register, 0x48, 2)",
+      "inputs": [
+        "(const, 0x87ea, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d4, 603, 2)",
+      "address": "ram:38d4",
+      "opcode": "COPY",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(const, 0x832, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d6, 23, 3)",
+      "address": "ram:38d6",
+      "opcode": "COPY",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x869a, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 24, 5)",
+      "address": "ram:38d9",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffe, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 25, 6)",
+      "address": "ram:38d9",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 608, 4)",
+      "address": "ram:38d9",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(register, 0x2, 2)",
+        "(register, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 637, 3)",
+      "address": "ram:38d9",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 645, 2)",
+      "address": "ram:38d9",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 652, 1)",
+      "address": "ram:38d9",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(register, 0x46, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38d9, 658, 0)",
+      "address": "ram:38d9",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x48, 2)",
+      "inputs": [
+        "(register, 0x48, 2)",
+        "(register, 0x48, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38da, 26, 7)",
+      "address": "ram:38da",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffc, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38da, 27, 8)",
+      "address": "ram:38da",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(register, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38db, 29, 11)",
+      "address": "ram:38db",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(register, 0x48, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38db, 724, 9)",
+      "address": "ram:38db",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffa, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38db, 725, 10)",
+      "address": "ram:38db",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffa, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e0, 50, 12)",
+      "address": "ram:38e0",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x48, 2)",
+      "inputs": [
+        "(register, 0x48, 2)",
+        "(const, 0x7a, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 52, 5)",
+      "address": "ram:38e6",
+      "opcode": "LOAD",
+      "output": "(register, 0x48, 2)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 611, 4)",
+      "address": "ram:38e6",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(register, 0x2, 2)",
+        "(register, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 639, 3)",
+      "address": "ram:38e6",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 647, 2)",
+      "address": "ram:38e6",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 653, 1)",
+      "address": "ram:38e6",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(register, 0x46, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 722, 0)",
+      "address": "ram:38e6",
+      "opcode": "MULTIEQUAL",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)",
+        "(register, 0x48, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 726, 6)",
+      "address": "ram:38e6",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 727, 7)",
+      "address": "ram:38e6",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e6, 728, 8)",
+      "address": "ram:38e6",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e8, 54, 9)",
+      "address": "ram:38e8",
+      "opcode": "LOAD",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38e9, 66, 10)",
+      "address": "ram:38e9",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x0, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38ea, 88, 11)",
+      "address": "ram:38ea",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38f5, 1)",
+        "(unique, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38ef, 109, 0)",
+      "address": "ram:38ef",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(const, 0x1e9, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f1, 129, 1)",
+      "address": "ram:38f1",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x48, 2)",
+      "inputs": [
+        "(register, 0x48, 2)",
+        "(const, 0x1e9, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f5, 689, 0)",
+      "address": "ram:38f5",
+      "opcode": "INT_MULT",
+      "output": "(unique, 0x10000031, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f6, 175, 1)",
+      "address": "ram:38f6",
+      "opcode": "COPY",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x9930, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 177, 2)",
+      "address": "ram:38f9",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(const, 0x38fc, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 178, 7)",
+      "address": "ram:38f9",
+      "opcode": "CALL",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(ram, 0x2a38, 8)",
+        "(unique, 0x10000031, 1)",
+        "(register, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 633, 3)",
+      "address": "ram:38f9",
+      "opcode": "INDIRECT",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0xb2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 648, 4)",
+      "address": "ram:38f9",
+      "opcode": "INDIRECT",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(const, 0xb2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 692, 5)",
+      "address": "ram:38f9",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x24ea, 2)",
+      "inputs": [
+        "(ram, 0x24ea, 2)",
+        "(const, 0xb2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38f9, 708, 6)",
+      "address": "ram:38f9",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)",
+        "(const, 0xb2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38fc, 179, 8)",
+      "address": "ram:38fc",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x1, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38fd, 180, 9)",
+      "address": "ram:38fd",
+      "opcode": "LOAD",
+      "output": "(register, 0x7, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38fe, 628, 10)",
+      "address": "ram:38fe",
+      "opcode": "PIECE",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x7, 1)",
+        "(register, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38ff, 193, 13)",
+      "address": "ram:38ff",
+      "opcode": "BOOL_AND",
+      "output": "(unique, 0x0, 1)",
+      "inputs": [
+        "(unique, 0x10000032, 1)",
+        "(unique, 0x10000033, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38ff, 690, 11)",
+      "address": "ram:38ff",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x10000032, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x38ff, 691, 12)",
+      "address": "ram:38ff",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x10000033, 1)",
+      "inputs": [
+        "(register, 0x7, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3900, 215, 14)",
+      "address": "ram:3900",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3908, 1)",
+        "(unique, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3902, 216, 0)",
+      "address": "ram:3902",
+      "opcode": "COPY",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x6071, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3905, 226, 1)",
+      "address": "ram:3905",
+      "opcode": "COPY",
+      "output": "(unique, 0x21b00, 1)",
+      "inputs": [
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3908, 282, 0)",
+      "address": "ram:3908",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x390c, 303, 1)",
+      "address": "ram:390c",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x18, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x390d, 304, 2)",
+      "address": "ram:390d",
+      "opcode": "COPY",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(const, 0xff, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x390f, 307, 3)",
+      "address": "ram:390f",
+      "opcode": "LOAD",
+      "output": "(unique, 0x4a300, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x390f, 309, 4)",
+      "address": "ram:390f",
+      "opcode": "INT_AND",
+      "output": "(unique, 0x4a400, 1)",
+      "inputs": [
+        "(unique, 0x4a300, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x390f, 310, 5)",
+      "address": "ram:390f",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x4a500, 1)",
+      "inputs": [
+        "(unique, 0x4a400, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3911, 321, 6)",
+      "address": "ram:3911",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3915, 1)",
+        "(unique, 0x4a500, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3913, 322, 0)",
+      "address": "ram:3913",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x17, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3914, 323, 1)",
+      "address": "ram:3914",
+      "opcode": "LOAD",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3915, 324, 1)",
+      "address": "ram:3915",
+      "opcode": "LOAD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3915, 587, 0)",
+      "address": "ram:3915",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(register, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 250, 6)",
+      "address": "ram:3916",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x46, 2)",
+        "(register, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 588, 4)",
+      "address": "ram:3916",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(register, 0x1, 1)",
+        "(register, 0x1, 1)",
+        "(unique, 0x21b00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 635, 3)",
+      "address": "ram:3916",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(register, 0x6, 2)",
+        "(register, 0x6, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 644, 2)",
+      "address": "ram:3916",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(register, 0x44, 2)",
+        "(register, 0x44, 2)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 650, 1)",
+      "address": "ram:3916",
+      "opcode": "MULTIEQUAL",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(register, 0x46, 2)",
+        "(register, 0x46, 2)",
+        "(register, 0x46, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 716, 5)",
+      "address": "ram:3916",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)",
+        "(const, 0xfa, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3916, 720, 0)",
+      "address": "ram:3916",
+      "opcode": "MULTIEQUAL",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)",
+        "(ram, 0x62b8, 2)",
+        "(ram, 0x62b8, 2)",
+        "(ram, 0x62b8, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3919, 251, 7)",
+      "address": "ram:3919",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x46, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(const, 0x1, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x391e, 272, 8)",
+      "address": "ram:391e",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x25, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3925, 275, 9)",
+      "address": "ram:3925",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffe, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3925, 276, 10)",
+      "address": "ram:3925",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(const, 0x612a, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3926, 277, 11)",
+      "address": "ram:3926",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0xfffc, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3926, 278, 12)",
+      "address": "ram:3926",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)",
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 279, 15)",
+      "address": "ram:3927",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5f2b, 8)",
+        "(register, 0x46, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 280, 18)",
+      "address": "ram:3927",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 693, 13)",
+      "address": "ram:3927",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x24ea, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x117, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 695, 16)",
+      "address": "ram:3927",
+      "opcode": "COPY",
+      "output": "(ram, 0x24ea, 2)",
+      "inputs": [
+        "(ram, 0x24ea, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 709, 14)",
+      "address": "ram:3927",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)",
+        "(const, 0x117, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3927, 711, 17)",
+      "address": "ram:3927",
+      "opcode": "COPY",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3935, 131, 2)",
+      "address": "ram:3935",
+      "opcode": "LOAD",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3935, 132, 3)",
+      "address": "ram:3935",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0x4, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3936, 133, 4)",
+      "address": "ram:3936",
+      "opcode": "LOAD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x44, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3936, 134, 5)",
+      "address": "ram:3936",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x44, 2)",
+      "inputs": [
+        "(register, 0x44, 2)",
+        "(const, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3937, 135, 6)",
+      "address": "ram:3937",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0x1, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 136, 9)",
+      "address": "ram:3938",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x3, 1)",
+      "inputs": [
+        "(register, 0x3, 1)",
+        "(const, 0xff, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 137, 11)",
+      "address": "ram:3938",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x4ea00, 1)",
+      "inputs": [
+        "(register, 0x3, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 138, 12)",
+      "address": "ram:3938",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38d9, 1)",
+        "(unique, 0x4ea00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 592, 7)",
+      "address": "ram:3938",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x3, 1)",
+      "inputs": [
+        "(register, 0x2, 2)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 604, 8)",
+      "address": "ram:3938",
+      "opcode": "SUBPIECE",
+      "output": "(register, 0x2, 1)",
+      "inputs": [
+        "(register, 0x2, 2)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3938, 605, 10)",
+      "address": "ram:3938",
+      "opcode": "PIECE",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(register, 0x3, 1)",
+        "(register, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x393a, 141, 2)",
+      "address": "ram:393a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x393a, 694, 0)",
+      "address": "ram:393a",
+      "opcode": "COPY",
+      "output": "(ram, 0x24ea, 2)",
+      "inputs": [
+        "(ram, 0x24ea, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x393a, 710, 1)",
+      "address": "ram:393a",
+      "opcode": "COPY",
+      "output": "(ram, 0x62b8, 2)",
+      "inputs": [
+        "(ram, 0x62b8, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:38bc",
+      "stop": "ram:38be",
+      "out": [
+        1,
+        11
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:38c0",
+      "stop": "ram:38c4",
+      "out": [
+        2,
+        5
+      ],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:38c6",
+      "stop": "ram:38c6",
+      "out": [
+        3,
+        11
+      ],
+      "in": [
+        1
+      ]
+    },
+    {
+      "index": 3,
+      "start": "ram:38c8",
+      "stop": "ram:38d6",
+      "out": [
+        4
+      ],
+      "in": [
+        2
+      ]
+    },
+    {
+      "index": 4,
+      "start": "ram:38d9",
+      "stop": "ram:38e2",
+      "out": [
+        5
+      ],
+      "in": [
+        3,
+        12
+      ]
+    },
+    {
+      "index": 5,
+      "start": "ram:38e6",
+      "stop": "ram:38ea",
+      "out": [
+        6,
+        12
+      ],
+      "in": [
+        1,
+        4
+      ]
+    },
+    {
+      "index": 6,
+      "start": "ram:38f5",
+      "stop": "ram:3900",
+      "out": [
+        7,
+        10
+      ],
+      "in": [
+        5
+      ]
+    },
+    {
+      "index": 7,
+      "start": "ram:3908",
+      "stop": "ram:3911",
+      "out": [
+        8,
+        9
+      ],
+      "in": [
+        6
+      ]
+    },
+    {
+      "index": 8,
+      "start": "ram:3913",
+      "stop": "ram:3914",
+      "out": [
+        9
+      ],
+      "in": [
+        7
+      ]
+    },
+    {
+      "index": 9,
+      "start": "ram:3915",
+      "stop": "ram:3915",
+      "out": [
+        11
+      ],
+      "in": [
+        7,
+        8
+      ]
+    },
+    {
+      "index": 10,
+      "start": "ram:3902",
+      "stop": "ram:3905",
+      "out": [
+        11
+      ],
+      "in": [
+        6
+      ]
+    },
+    {
+      "index": 11,
+      "start": "ram:3916",
+      "stop": "ram:3927",
+      "out": [],
+      "in": [
+        9,
+        0,
+        2,
+        10
+      ]
+    },
+    {
+      "index": 12,
+      "start": "ram:38ec",
+      "stop": "ram:3938",
+      "out": [
+        4,
+        13
+      ],
+      "in": [
+        5
+      ]
+    },
+    {
+      "index": 13,
+      "start": "ram:393a",
+      "stop": "ram:393a",
+      "out": [],
+      "in": [
+        12
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:38bc  LD C,A",
+    "ram:38bd  LD D,H",
+    "ram:38be  JR NZ,0x3906",
+    "ram:38c0  LD C,A",
+    "ram:38c1  LD D,L",
+    "ram:38c2  LD C,(HL)",
+    "ram:38c3  LD B,H",
+    "ram:38c4  JR NZ,0x38e6",
+    "ram:38c6  JR NZ,0x3906",
+    "ram:38c8  LD BC,0xb732",
+    "ram:38cb  LD H,D",
+    "ram:38cc  LD IX,0x86b8",
+    "ram:38d0  LD IY,0x87ea",
+    "ram:38d4  LD B,0x8",
+    "ram:38d6  LD HL,0x869a",
+    "ram:38d9  PUSH HL",
+    "ram:38da  PUSH BC",
+    "ram:38db  PUSH IY",
+    "ram:38dd  LD DE,0x7a",
+    "ram:38e0  ADD IY,DE",
+    "ram:38e2  LD (0x62b8),IY",
+    "ram:38e6  POP IY",
+    "ram:38e8  LD A,(HL)",
+    "ram:38e9  AND A",
+    "ram:38ea  JR NZ,0x38f5",
+    "ram:38ec  LD BC,0x1e9",
+    "ram:38ef  ADD IX,BC",
+    "ram:38f1  ADD IY,BC",
+    "ram:38f3  JR 0x3935",
+    "ram:38f5  ADD A,A",
+    "ram:38f6  LD HL,0x9930",
+    "ram:38f9  CALL 0x2a38",
+    "ram:38fc  INC HL",
+    "ram:38fd  LD H,(HL)",
+    "ram:38fe  LD L,A",
+    "ram:38ff  OR H",
+    "ram:3900  JR NZ,0x3908",
+    "ram:3902  LD HL,0x6071",
+    "ram:3905  XOR A",
+    "ram:3906  JR 0x3916",
+    "ram:3908  PUSH HL",
+    "ram:3909  LD BC,0x18",
+    "ram:390c  ADD HL,BC",
+    "ram:390d  LD A,0xff",
+    "ram:390f  BIT 0x0,(HL)",
+    "ram:3911  JR Z,0x3915",
+    "ram:3913  DEC HL",
+    "ram:3914  LD A,(HL)",
+    "ram:3915  POP HL",
+    "ram:3916  LD (IX+0x0),A",
+    "ram:3919  INC IX",
+    "ram:391b  LD BC,0x25",
+    "ram:391e  ADD HL,BC",
+    "ram:391f  LD (0x24ea),HL",
+    "ram:3922  LD DE,0x612a",
+    "ram:3925  PUSH DE",
+    "ram:3926  PUSH HL",
+    "ram:3927  JP 0x5f2b"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "address": "ram:2ca5",
+  "name": "FUN_ram_2ca5",
+  "signature": "undefined FUN_ram_2ca5(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2ca5(void)\n\n{\n  FUN_ram_2ed7(0,0x3f,0x547a);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:2a3f",
+      "name": "FUN_ram_2a3f",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2ed7",
+      "name": "FUN_ram_2ed7"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2cac, 32, 0)",
+      "address": "ram:2cac",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2ed7, 8)",
+        "(const, 0x0, 1)",
+        "(const, 0x3f, 2)",
+        "(const, 0x547a, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2cac, 33, 1)",
+      "address": "ram:2cac",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2ca5",
+      "stop": "ram:2cac",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2ca5  XOR A",
+    "ram:2ca6  LD BC,0x3f",
+    "ram:2ca9  LD DE,0x547a",
+    "ram:2cac  JP 0x2ed7"
+  ]
+}

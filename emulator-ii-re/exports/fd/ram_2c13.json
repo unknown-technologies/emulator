@@ -1,0 +1,60 @@
+{
+  "address": "ram:2c13",
+  "name": "FUN_ram_2c13",
+  "signature": "undefined FUN_ram_2c13(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2c13(undefined1 param_1)\n\n{\n  FUN_ram_5397(param_1,2);\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:5397",
+      "name": "FUN_ram_5397"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2c18, 6, 0)",
+      "address": "ram:2c18",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5397, 8)",
+        "(register, 0x1, 1)",
+        "(const, 0x2, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c1c, 16, 1)",
+      "address": "ram:2c1c",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2c13",
+      "stop": "ram:2c1c",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2c13  LD H,B",
+    "ram:2c14  LD D,A",
+    "ram:2c15  LD A,D",
+    "ram:2c16  LD C,0x2",
+    "ram:2c18  CALL 0x5397",
+    "ram:2c1b  CCF",
+    "ram:2c1c  RET"
+  ]
+}

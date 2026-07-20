@@ -1,0 +1,46 @@
+{
+  "address": "ram:51a9",
+  "name": "FUN_ram_51a9",
+  "signature": "undefined FUN_ram_51a9(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_51a9(void)\n\n{\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:21dd",
+      "name": "FUN_ram_21dd",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2edf, 5, 0)",
+      "address": "ram:2edf",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2edf",
+      "stop": "ram:51af",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:51a9  LD HL,0x76ec",
+    "ram:51ac  LD DE,0x76b2",
+    "ram:51af  JP 0x2edf"
+  ]
+}

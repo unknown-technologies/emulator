@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs `ghidra-bridge export all` against each of the 4 imported programs,
+# Runs `ghidra-bridge export all` against each of the 2 imported programs,
 # writing evidence JSON (decompile, xrefs, strings, pcode, cfg) that
 # auto-re-agent consumes. Mirrors what's already checked into exports/ so
 # you can regenerate it after re-running Ghidra analysis.
@@ -21,10 +21,8 @@ PROJ="$WORK/project"
 PROJNAME="EmulatorII"
 
 declare -A PROGRAMS=(
-  [boot_fd]="EMUIIOS31.E2O"
-  [boot_hd]="EMUIIOS31HD.E2O"
-  [main_fd]="EMUIIOS31FD_main.bin"
-  [main_hd]="EMUIIOS31HD_main.bin"
+  [fd]="EMUIIOS31.E2O"
+  [hd]="EMUIIOS31HD.E2O"
 )
 
 for label in "${!PROGRAMS[@]}"; do
@@ -43,4 +41,4 @@ EOF
 done
 
 echo
-echo "==> Export complete. See exports/{boot_fd,boot_hd,main_fd,main_hd}/"
+echo "==> Export complete. See exports/{fd,hd}/"

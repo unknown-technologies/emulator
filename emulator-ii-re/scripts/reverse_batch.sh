@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Runs `re-agent reverse --address` over up to N not-yet-attempted functions
-# in one of the 4 imported programs, picked from exports/<target>/_index.json
-# ordered by caller count (a cheap proxy for "probably a real, load-bearing
-# routine" over unreferenced data Ghidra mis-identified as a function).
+# in one of the 2 imported programs (fd = floppy OS, hd = hard-disk OS),
+# picked from exports/<target>/_index.json ordered by caller count (a cheap
+# proxy for "probably a real, load-bearing routine" over unreferenced data
+# Ghidra mis-identified as a function).
 #
-# Each of the 4 targets gets its own re-agent.yaml (output.report_dir /
-# session_file) and, via GHIDRA_EXPORT_DIR, its own ghidra-bridge evidence --
-# addresses collide across programs (they all start from 0x0000), so sharing
-# a single progress file across targets would silently treat "0x0000 done in
-# boot_fd" as "0x0000 done in main_hd" too. Don't bypass this by hand-rolling
+# Each target gets its own re-agent.yaml (output.report_dir / session_file)
+# and, via GHIDRA_EXPORT_DIR, its own ghidra-bridge evidence -- addresses
+# collide across the two programs (both start from 0x0000), so sharing a
+# single progress file across targets would silently treat "0x0000 done in
+# fd" as "0x0000 done in hd" too. Don't bypass this by hand-rolling
 # `re-agent reverse` calls across targets without the matching --config.
 #
 # This is a convenience wrapper, not part of auto-re-agent itself -- the
@@ -16,17 +17,17 @@
 # classes. Each address still goes through the full reverser/checker loop
 # and makes real LLM calls, so start with a small N.
 #
-# Usage: scripts/reverse_batch.sh <boot_fd|boot_hd|main_fd|main_hd> [N]
+# Usage: scripts/reverse_batch.sh <fd|hd> [N]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TARGET="${1:?Usage: reverse_batch.sh <boot_fd|boot_hd|main_fd|main_hd> [N]}"
+TARGET="${1:?Usage: reverse_batch.sh <fd|hd> [N]}"
 N="${2:-5}"
 
 case "$TARGET" in
-  main_fd) CONFIG="$HERE/re-agent.yaml" ;;
-  boot_fd|boot_hd|main_hd) CONFIG="$HERE/config/re-agent.$TARGET.yaml" ;;
-  *) echo "Unknown target: $TARGET (expected boot_fd, boot_hd, main_fd, or main_hd)" >&2; exit 1 ;;
+  fd) CONFIG="$HERE/re-agent.yaml" ;;
+  hd) CONFIG="$HERE/config/re-agent.$TARGET.yaml" ;;
+  *) echo "Unknown target: $TARGET (expected fd or hd)" >&2; exit 1 ;;
 esac
 
 EXPORT_DIR="$HERE/exports/$TARGET"

@@ -1,0 +1,50 @@
+{
+  "address": "ram:7159",
+  "name": "FUN_ram_7159",
+  "signature": "undefined FUN_ram_7159(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_7159(void)\n\n{\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:4ff7",
+      "name": "FUN_ram_4ff7",
+      "ref_type": "CONDITIONAL_JUMP"
+    },
+    {
+      "addr": "ram:4ff7",
+      "name": "FUN_ram_4ff7",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x715a, 3, 0)",
+      "address": "ram:715a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:7159",
+      "stop": "ram:715a",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:7159  LD B,A",
+    "ram:715a  RET"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "address": "ram:3f87",
+  "name": "FUN_ram_3f87",
+  "signature": "undefined FUN_ram_3f87(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_3f87(void)\n\n{\n  byte in_F;\n  \n  FUN_ram_5eb8();\n  if ((in_F & 1) != 0) {\n    FUN_ram_3f14();\n    return;\n  }\n  func_0x0ff0(0x97);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:793e",
+      "name": "FUN_ram_793e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:5eb8",
+      "name": "FUN_ram_5eb8"
+    },
+    {
+      "addr": "ram:3f14",
+      "name": "FUN_ram_3f14"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x3f11, 11, 0)",
+      "address": "ram:3f11",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xff0, 8)",
+        "(const, 0x97, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f11, 12, 1)",
+      "address": "ram:3f11",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f87, 2, 1)",
+      "address": "ram:3f87",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5eb8, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f87, 26, 0)",
+      "address": "ram:3f87",
+      "opcode": "INDIRECT",
+      "output": "(register, 0x0, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f8a, 3, 2)",
+      "address": "ram:3f8a",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xef00, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f8a, 4, 3)",
+      "address": "ram:3f8a",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0xf100, 1)",
+      "inputs": [
+        "(unique, 0xef00, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f8a, 5, 4)",
+      "address": "ram:3f8a",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3f0f, 1)",
+        "(unique, 0xf100, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f8c, 6, 0)",
+      "address": "ram:3f8c",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x3f14, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x3f8c, 7, 1)",
+      "address": "ram:3f8c",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:3f87",
+      "stop": "ram:3f8a",
+      "out": [
+        2,
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:3f0f",
+      "stop": "ram:3f11",
+      "out": [],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:3f8c",
+      "stop": "ram:3f8c",
+      "out": [],
+      "in": [
+        0
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:3f87  CALL 0x5eb8",
+    "ram:3f8a  JR NC,0x3f0f",
+    "ram:3f8c  JR 0x3f14"
+  ]
+}

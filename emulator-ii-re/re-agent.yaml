@@ -1,6 +1,6 @@
-# auto-re-agent config. Default target matches ghidra-bridge.yaml (the MAIN
-# segment of the floppy OS image). See README.md for how the two configs
-# relate and how to point both at a different one of the 4 imported programs.
+# auto-re-agent config. Default target matches ghidra-bridge.yaml (the
+# floppy OS image, EMUIIOS31.E2O). See README.md for how the two configs
+# relate and how to point both at the hard-disk image instead.
 project_profile:
   name: "emulator-ii-os"
   language_standard: "ANSI C (documentation-style reconstruction of 1984 Z80 firmware; not compiled)"

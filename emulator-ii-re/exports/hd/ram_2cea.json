@@ -1,0 +1,83 @@
+{
+  "address": "ram:2cea",
+  "name": "FUN_ram_2cea",
+  "signature": "undefined FUN_ram_2cea(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2cea(void)\n\n{\n  func_0x0038();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:7091",
+      "name": "FUN_ram_7091",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:7498",
+      "name": "FUN_ram_7498",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:7498",
+      "name": "FUN_ram_7498",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:7498",
+      "name": "FUN_ram_7498",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:7498",
+      "name": "FUN_ram_7498",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:7498",
+      "name": "FUN_ram_7498",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:6eb9",
+      "name": "FUN_ram_6eb9",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2cea, 2, 0)",
+      "address": "ram:2cea",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2cea, 3, 1)",
+      "address": "ram:2cea",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2cea",
+      "stop": "ram:2cea",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2cea  RST 0x0038"
+  ]
+}

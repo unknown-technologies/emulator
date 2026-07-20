@@ -1,0 +1,83 @@
+{
+  "address": "ram:4433",
+  "name": "FUN_ram_4433",
+  "signature": "undefined FUN_ram_4433(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_4433(void)\n\n{\n  func_0x0038();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:8024",
+      "name": "FUN_ram_8024",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:21dd",
+      "name": "FUN_ram_21dd",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:21dd",
+      "name": "FUN_ram_21dd",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:21dd",
+      "name": "FUN_ram_21dd",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:21dd",
+      "name": "FUN_ram_21dd",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:810e",
+      "name": "FUN_ram_810e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:810e",
+      "name": "FUN_ram_810e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x4433, 2, 0)",
+      "address": "ram:4433",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4433, 3, 1)",
+      "address": "ram:4433",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:4433",
+      "stop": "ram:4433",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:4433  RST 0x0038"
+  ]
+}

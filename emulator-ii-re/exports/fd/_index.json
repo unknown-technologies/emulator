@@ -1,0 +1,260 @@
+{
+  "ram:0000": {
+    "name": "RST0",
+    "address": "ram:0000",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0008": {
+    "name": "RST1",
+    "address": "ram:0008",
+    "num_callers": 0,
+    "num_callees": 4
+  },
+  "ram:0fdb": {
+    "name": "FUN_ram_0fdb",
+    "address": "ram:0fdb",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:0fde": {
+    "name": "FUN_ram_0fde",
+    "address": "ram:0fde",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0fe4": {
+    "name": "FUN_ram_0fe4",
+    "address": "ram:0fe4",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:0fed": {
+    "name": "FUN_ram_0fed",
+    "address": "ram:0fed",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:0ffd": {
+    "name": "FUN_ram_0ffd",
+    "address": "ram:0ffd",
+    "num_callers": 2,
+    "num_callees": 2
+  },
+  "ram:2a38": {
+    "name": "FUN_ram_2a38",
+    "address": "ram:2a38",
+    "num_callers": 3,
+    "num_callees": 1
+  },
+  "ram:2a3f": {
+    "name": "FUN_ram_2a3f",
+    "address": "ram:2a3f",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:2b1c": {
+    "name": "FUN_ram_2b1c",
+    "address": "ram:2b1c",
+    "num_callers": 0,
+    "num_callees": 1
+  },
+  "ram:2b44": {
+    "name": "FUN_ram_2b44",
+    "address": "ram:2b44",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:2b58": {
+    "name": "FUN_ram_2b58",
+    "address": "ram:2b58",
+    "num_callers": 0,
+    "num_callees": 2
+  },
+  "ram:2c13": {
+    "name": "FUN_ram_2c13",
+    "address": "ram:2c13",
+    "num_callers": 0,
+    "num_callees": 1
+  },
+  "ram:2c74": {
+    "name": "FUN_ram_2c74",
+    "address": "ram:2c74",
+    "num_callers": 0,
+    "num_callees": 2
+  },
+  "ram:2ca5": {
+    "name": "FUN_ram_2ca5",
+    "address": "ram:2ca5",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:2caf": {
+    "name": "FUN_ram_2caf",
+    "address": "ram:2caf",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:2ce3": {
+    "name": "FUN_ram_2ce3",
+    "address": "ram:2ce3",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:2ec5": {
+    "name": "FUN_ram_2ec5",
+    "address": "ram:2ec5",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:2ed7": {
+    "name": "FUN_ram_2ed7",
+    "address": "ram:2ed7",
+    "num_callers": 3,
+    "num_callees": 0
+  },
+  "ram:3891": {
+    "name": "FUN_ram_3891",
+    "address": "ram:3891",
+    "num_callers": 1,
+    "num_callees": 2
+  },
+  "ram:3902": {
+    "name": "FUN_ram_3902",
+    "address": "ram:3902",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:3f14": {
+    "name": "FUN_ram_3f14",
+    "address": "ram:3f14",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:3f34": {
+    "name": "FUN_ram_3f34",
+    "address": "ram:3f34",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:3f66": {
+    "name": "FUN_ram_3f66",
+    "address": "ram:3f66",
+    "num_callers": 1,
+    "num_callees": 2
+  },
+  "ram:3f87": {
+    "name": "FUN_ram_3f87",
+    "address": "ram:3f87",
+    "num_callers": 1,
+    "num_callees": 2
+  },
+  "ram:3ff8": {
+    "name": "FUN_ram_3ff8",
+    "address": "ram:3ff8",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:40d3": {
+    "name": "FUN_ram_40d3",
+    "address": "ram:40d3",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:527c": {
+    "name": "FUN_ram_527c",
+    "address": "ram:527c",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:5397": {
+    "name": "FUN_ram_5397",
+    "address": "ram:5397",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:54a5": {
+    "name": "FUN_ram_54a5",
+    "address": "ram:54a5",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:556c": {
+    "name": "FUN_ram_556c",
+    "address": "ram:556c",
+    "num_callers": 1,
+    "num_callees": 2
+  },
+  "ram:5693": {
+    "name": "FUN_ram_5693",
+    "address": "ram:5693",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:5907": {
+    "name": "FUN_ram_5907",
+    "address": "ram:5907",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:5962": {
+    "name": "FUN_ram_5962",
+    "address": "ram:5962",
+    "num_callers": 1,
+    "num_callees": 3
+  },
+  "ram:5a51": {
+    "name": "FUN_ram_5a51",
+    "address": "ram:5a51",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:5af6": {
+    "name": "FUN_ram_5af6",
+    "address": "ram:5af6",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:5b13": {
+    "name": "FUN_ram_5b13",
+    "address": "ram:5b13",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:5eb8": {
+    "name": "FUN_ram_5eb8",
+    "address": "ram:5eb8",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:5f00": {
+    "name": "FUN_ram_5f00",
+    "address": "ram:5f00",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:670f": {
+    "name": "FUN_ram_670f",
+    "address": "ram:670f",
+    "num_callers": 0,
+    "num_callees": 2
+  },
+  "ram:677a": {
+    "name": "FUN_ram_677a",
+    "address": "ram:677a",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:793e": {
+    "name": "FUN_ram_793e",
+    "address": "ram:793e",
+    "num_callers": 0,
+    "num_callees": 6
+  },
+  "ram:7a58": {
+    "name": "FUN_ram_7a58",
+    "address": "ram:7a58",
+    "num_callers": 1,
+    "num_callees": 0
+  }
+}

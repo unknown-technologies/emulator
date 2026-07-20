@@ -1,0 +1,115 @@
+{
+  "address": "ram:673a",
+  "name": "FUN_ram_673a",
+  "signature": "undefined FUN_ram_673a(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_673a(byte param_1)\n\n{\n  undefined1 uVar1;\n  \n  FUN_ram_52a7(param_1 ^ 0x70);\n  uVar1 = 0;\n  FUN_ram_2f0b(1,0xf,0x7078);\n                    /* WARNING: Subroutine does not return */\n  FUN_ram_0ff0(CONCAT11(uVar1,0x1d));\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:52a7",
+      "name": "FUN_ram_52a7"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x673a, 9, 0)",
+      "address": "ram:673a",
+      "opcode": "INT_XOR",
+      "output": "(unique, 0x22200, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x70, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x673c, 32, 1)",
+      "address": "ram:673c",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x52a7, 8)",
+        "(unique, 0x22200, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6741, 78, 2)",
+      "address": "ram:6741",
+      "opcode": "COPY",
+      "output": "(register, 0x3, 1)",
+      "inputs": [
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6747, 38, 4)",
+      "address": "ram:6747",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2f0b, 8)",
+        "(const, 0x1, 1)",
+        "(const, 0xf, 2)",
+        "(const, 0x7078, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6747, 79, 3)",
+      "address": "ram:6747",
+      "opcode": "INDIRECT",
+      "output": "(register, 0x3, 1)",
+      "inputs": [
+        "(register, 0x3, 1)",
+        "(const, 0x26, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x674a, 65, 5)",
+      "address": "ram:674a",
+      "opcode": "PIECE",
+      "output": "(register, 0x2, 2)",
+      "inputs": [
+        "(register, 0x3, 1)",
+        "(const, 0x1d, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x674c, 42, 6)",
+      "address": "ram:674c",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xff0, 8)",
+        "(register, 0x2, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x674c, 44, 7)",
+      "address": "ram:674c",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:673a",
+      "stop": "ram:674c",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:673a  XOR 0x70",
+    "ram:673c  CALL 0x52a7"
+  ]
+}

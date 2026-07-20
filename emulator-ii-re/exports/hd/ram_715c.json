@@ -1,0 +1,55 @@
+{
+  "address": "ram:715c",
+  "name": "FUN_ram_715c",
+  "signature": "undefined FUN_ram_715c(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_715c(void)\n\n{\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:526e",
+      "name": "FUN_ram_526e",
+      "ref_type": "CONDITIONAL_JUMP"
+    },
+    {
+      "addr": "ram:50ca",
+      "name": "FUN_ram_50ca",
+      "ref_type": "CONDITIONAL_JUMP"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x7164, 71, 0)",
+      "address": "ram:7164",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:715c",
+      "stop": "ram:7164",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:715c  LD H,L",
+    "ram:715d  LD A,D",
+    "ram:715e  CP 0x7f",
+    "ram:7160  JR Z,0x7163",
+    "ram:7162  INC A",
+    "ram:7163  LD C,A",
+    "ram:7164  RET"
+  ]
+}

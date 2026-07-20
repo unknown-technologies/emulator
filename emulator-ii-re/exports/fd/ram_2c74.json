@@ -1,0 +1,98 @@
+{
+  "address": "ram:2c74",
+  "name": "FUN_ram_2c74",
+  "signature": "undefined FUN_ram_2c74(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2c74(byte param_1)\n\n{\n  FUN_ram_54a5(param_1 >> 1 | param_1 << 7);\n  FUN_ram_2caf();\n  return;\n}\n\n",
+  "callers": [],
+  "callees": [
+    {
+      "addr": "ram:54a5",
+      "name": "FUN_ram_54a5"
+    },
+    {
+      "addr": "ram:2caf",
+      "name": "FUN_ram_2caf"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2c74, 4, 0)",
+      "address": "ram:2c74",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0x35600, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x1, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c74, 6, 1)",
+      "address": "ram:2c74",
+      "opcode": "INT_LEFT",
+      "output": "(unique, 0x35800, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(const, 0x7, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c74, 7, 2)",
+      "address": "ram:2c74",
+      "opcode": "INT_OR",
+      "output": "(register, 0x1, 1)",
+      "inputs": [
+        "(unique, 0x35600, 1)",
+        "(unique, 0x35800, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c75, 16, 3)",
+      "address": "ram:2c75",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x54a5, 8)",
+        "(register, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c78, 17, 4)",
+      "address": "ram:2c78",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2caf, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c78, 18, 5)",
+      "address": "ram:2c78",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2c74",
+      "stop": "ram:2c78",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2c74  RRCA",
+    "ram:2c75  CALL 0x54a5",
+    "ram:2c78  JR 0x2caf"
+  ]
+}

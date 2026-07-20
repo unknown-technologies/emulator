@@ -1,0 +1,53 @@
+{
+  "address": "ram:72fc",
+  "name": "FUN_ram_72fc",
+  "signature": "undefined FUN_ram_72fc(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_72fc(void)\n\n{\n  func_0x0038();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:4ee8",
+      "name": "FUN_ram_4ee8",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x72fc, 2, 0)",
+      "address": "ram:72fc",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x72fc, 3, 1)",
+      "address": "ram:72fc",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:72fc",
+      "stop": "ram:72fc",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:72fc  RST 0x0038"
+  ]
+}

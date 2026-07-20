@@ -1,0 +1,55 @@
+{
+  "address": "ram:0016",
+  "name": "FUN_ram_0016",
+  "signature": "undefined FUN_ram_0016(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_0016(void)\n\n{\n  func_0x0fe7(0x2a1e);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:0000",
+      "name": "RST0",
+      "ref_type": "UNCONDITIONAL_JUMP"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x1a, 3, 0)",
+      "address": "ram:001a",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfe7, 8)",
+        "(const, 0x2a1e, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x1a, 4, 1)",
+      "address": "ram:001a",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:0016",
+      "stop": "ram:001a",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:0016  LD IY,0x2a1e",
+    "ram:001a  CALL 0x0fe7"
+  ]
+}

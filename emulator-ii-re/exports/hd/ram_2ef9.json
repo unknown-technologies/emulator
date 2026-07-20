@@ -1,0 +1,49 @@
+{
+  "address": "ram:2ef9",
+  "name": "FUN_ram_2ef9",
+  "signature": "undefined FUN_ram_2ef9(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2ef9(void)\n\n{\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:00ce",
+      "name": "FUN_ram_00ce",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:4b47",
+      "name": "FUN_ram_4b47",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2ef9, 2, 0)",
+      "address": "ram:2ef9",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2ef9",
+      "stop": "ram:2ef9",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2ef9  RET"
+  ]
+}

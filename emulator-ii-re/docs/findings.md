@@ -4,102 +4,105 @@ Running log of concrete, evidence-backed observations from the reversal
 effort. Add to this as `re-agent` runs accumulate results -- prefer citing
 addresses and quoting evidence over summarizing from memory.
 
+**Note:** this log was rewritten after correcting a wrong memory-map
+hypothesis (see `memory-map-hypothesis.md`, "What was wrong before").
+Findings below are against the corrected model: one 65536-byte `RAM`
+program per image, `address == file offset`.
+
 ## Image identity
 
 - `EMUIIOS31.E2O` and `EMUIIOS31HD.E2O` are both exactly 72704 bytes, and
   differ in 28364 of those bytes (`cmp -l` byte count) -- substantially
   different code, not a trivial variant.
-- The HD image's `BOOT` segment contains the ASCII string
-  `HardDisk 20 R3.1` at file offset `0x220`, referenced from code near
-  offset `0x22b` (a `CALL 0x2A38`-adjacent region). This lines up exactly
-  with the filename (`EMUIIOS31HD` = Emulator II OS 3.1, hard-disk
-  variant) and is good internal-consistency evidence for the `BOOT`
-  segment's `0x0000` base (see `memory-map-hypothesis.md`).
+- The HD image contains the ASCII string `HardDisk 20 R3.1` at file offset
+  `0x220`, referenced from code nearby. This lines up exactly with the
+  filename (`EMUIIOS31HD` = Emulator II OS 3.1, hard-disk variant).
 
-## Z80 vector table (BOOT segments, both images)
+## Z80 vector table (both images, start of the `RAM` region)
 
 Ghidra's default auto-analysis on the raw import (no manual hinting)
-found the following at their CPU-mandated fixed addresses:
+found the Z80's hardware-fixed restart vectors at their CPU-mandated
+addresses: `RST0`@`0x00`, `RST1`@`0x08`, `NMI_ISR`@`0x66`, and similar.
 
-| Address | Floppy (`EMUIIOS31.E2O`) | Hard-disk (`EMUIIOS31HD.E2O`) |
-|---|---|---|
-| `0x00` | `RST0` | `RST0` |
-| `0x08` | `RST1` | `RST1` |
-| `0x10` | `RST2` | -- |
-| `0x16` | `FUN_ram_0016` | `FUN_ram_0016` |
-| `0x18` | -- | `RST3` |
-| `0x20` | `RST4` | `RST4` |
-| `0x66` | `NMI_ISR` | `NMI_ISR` |
+## The `TAIL` data appendix (file offset `0x10000`-`0x11C00`, both images)
 
-## Factory preset / UI strings (MAIN segment, floppy image)
+Not Z80 code -- see `memory-map-hypothesis.md`. Structure (floppy image):
 
-Recovered by `ghidra-bridge export strings` from `exports/main_fd/_strings.json`.
-These read as genuine Emulator II factory content, not noise -- strong
-evidence the `MAIN` segment's byte range and `0x0000` base are
-approximately correct:
+- `+0x10000`: a 256-entry descending byte-ramp table (`00 FF FE FD FC ...`),
+  repeated multiple times.
+- `+0x1eb7b`-ish onward: a fixed-width, 32-byte-stride table of factory
+  preset names, space-padded to 12 characters:
+  ```
+  Piano #1     Marcato Strg  Bass Synth 1  Elec Drum
+  Cello Vln #1  Voices #1    Gong Tymp #1  Kalimba #1
+  Bird Stream   Harp Arpeg   PompousChoir  Marimbas Low
+  RMan Strat    Glass of H2O THX1138       HitSelection
+  SALINASTRING  T8 816 JX3P  COPTERsteady  FAST JET-BYS
+  COWS & BULL   HORSE EFX    WHALES        HARLEY STUFF
+  CAR SOUNDS 1  HOT ROD      HORN SAMPLER  ...
+  ```
+  followed by many `Null Preset ` placeholder entries and zero padding.
+  Regenerate this list with `scripts/dump_tail_data.py images/EMUIIOS31.E2O`.
+
+This reads as the factory demo bank's preset table, bundled directly into
+the OS distribution image.
+
+## Strings found in the `RAM` code region itself (floppy image)
+
+From `exports/fd/_strings.json` -- notably fewer than were found under the
+old (wrong) split, because the preset-name table above turned out to live
+entirely in `TAIL`, not `RAM`:
 
 ```
-ram:1c51  "NULL PRESET "
-ram:86bc  "Seq Define [1-4]\r"
-ram:b4c5  "Continue?  [Y/N]"
-ram:ef7b  "Piano #1    "
-ram:ef9b  "Marcato Strg"
-ram:efbb  "Bass Synth 1"
-ram:efdb  "Elec Drum   "
-ram:effb  "Cello Vln #1"
-ram:f01b  "Voices #1   "
-ram:f03b  "Gong Tymp #1"
-ram:f05b  "Kalimba #1  "
-ram:f07b  "Bird Stream "
-ram:f09b  "Harp Arpeg  "
-ram:f0bb  "PompousChoir"
-ram:f0db  "Marimbas Low"
-ram:f0fb  "RMan Strat  "
-ram:f11b  "Glass of H2O"
-ram:f15b  "HitSelection"
-ram:f1bb  "COPTERsteady"
-ram:f1db  "FAST JET-BYS"
-ram:f1fb  "COWS & BULL "
-ram:f21b  "HORSE EFX   "
-ram:f23b  "WHALES      "
-ram:f25b  "HARLEY STUFF"
-ram:f27b  "CAR SOUNDS 1"
-ram:f29b  "HOT ROD     "
-ram:f2bb  "HORN SAMPLER"
-ram:f33b  "GLASS SAMPLR"
-ram:f35b  "SCREAM SMPLR"
-ram:f37b..f51b  "Null Preset " (x14, a padded/empty preset-slot table)
+ram:3851  "NULL PRESET "
+ram:42a6  "mabyted$"
+ram:a2bc  "Seq Define [1-4]\r"
+ram:a7f5  "Erase Prese"
+ram:b739  "Macintosh"
+ram:d0c5  "Continue?  [Y/N]"
 ```
 
-These read as the factory demo bank's preset name table: 12-character,
-space-padded fixed-width strings sitting in one contiguous run
-(`0xef7b`-`0xf37b`, stride `0x20`), followed by a run of identical
-`Null Preset ` placeholders -- exactly the shape of a fixed-size preset
-name array indexed by preset slot number.
+## Note-name / variable-name strings (hard-disk image)
 
-## Function counts per imported program
+Found while tracking down the memory-map bug -- not from a formal export
+pass, but worth recording:
 
-From `exports/*/​_index.json` after `scripts/export_evidence.sh`:
+```
+file offset 0x2b44  "C C#D D#"           (note-name table)
+file offset 0x411e  "dstlo", "blkhi"     (variable-name-shaped strings)
+file offset 0xccc0  "16 Mac Interface"
+file offset 0xccce  "17 Copy HD Sftwe"   (menu text, HD-specific)
+```
 
-| Program | Segment | Functions found |
-|---|---|---|
-| `EMUIIOS31.E2O` | BOOT (floppy) | 10 |
-| `EMUIIOS31HD.E2O` | BOOT (hard-disk) | 8 |
-| `EMUIIOS31FD_main.bin` | MAIN (floppy) | 83 |
-| `EMUIIOS31HD_main.bin` | MAIN (hard-disk) | 13 |
+## Function counts per imported program (corrected model)
 
-The HD `MAIN` count is suspiciously low relative to the floppy `MAIN`
-count for what should be comparably-sized OS code -- see the open
-questions in `memory-map-hypothesis.md`. Likely needs more analysis
-seeding, not a sign the HD image is actually smaller/simpler.
+From `exports/{fd,hd}/_index.json`:
 
-## First `auto-re-agent` reversal run
+| Program | Functions found |
+|---|---|
+| `EMUIIOS31.E2O` (floppy) | 43 |
+| `EMUIIOS31HD.E2O` (hard-disk) | 103 |
 
-`FUN_ram_0ff0` in the floppy `MAIN` segment (`exports/main_fd`) --
-21 callers across the firmware, decompiled by Ghidra as a bare `void`
-function. The reverser (Claude, via `claude-cli`) correctly identified it
-as a single-instruction `RET` stub after reading the assembly evidence,
-rather than inventing behavior to match its many call sites' apparent
-argument-passing. Checker returned `PASS`, parity `green`. Full output in
-`reports/re-agent/code/0x0ff0__FUN_ram_0ff0.cpp` and
-`reports/re-agent-progress.example.json`.
+Don't compare these to the old split's 83/13 -- that was counting
+something else (a mis-based combination of real code and the `TAIL` data
+appendix misread as code). Whether the FD/HD gap here is real or an
+artifact of auto-analysis depth is an open question (see
+`memory-map-hypothesis.md`).
+
+## `auto-re-agent` reversal runs
+
+- `FUN_ram_0ff0` (from the very first version of this project, before the
+  memory-map bug was found): a successful pipeline proof-of-concept, but
+  against a program whose addressing was wrong -- it doesn't correspond to
+  a real firmware routine under the corrected map. Kept in mind as "the
+  plumbing works," discarded as a real result.
+- `FUN_ram_0fdb`/`FUN_ram_0fe4` under the old split: both failed
+  (`UNKNOWN`/`FAIL` verdicts) after exhausting all review rounds, and the
+  reverser's own commentary on `FUN_ram_0fdb` correctly identified the
+  symptom of the real bug (jump targets it couldn't resolve into "a
+  different, currently-unmapped ROM/RAM bank") without knowing the actual
+  cause. That discrepancy is what triggered the investigation that found
+  the memory-map bug in the first place.
+- `FUN_ram_0fdb` re-run under the corrected map: see the next entry added
+  once complete -- with cross-references now resolving inside the same
+  program, this should decompile and reverse much more completely.

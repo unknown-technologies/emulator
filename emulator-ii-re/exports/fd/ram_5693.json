@@ -1,0 +1,61 @@
+{
+  "address": "ram:5693",
+  "name": "FUN_ram_5693",
+  "signature": "undefined FUN_ram_5693(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_5693(void)\n\n{\n  func_0x0ff0(0x1d);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:793e",
+      "name": "FUN_ram_793e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:793e",
+      "name": "FUN_ram_793e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x5696, 5, 0)",
+      "address": "ram:5696",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xff0, 8)",
+        "(const, 0x1d, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5696, 6, 1)",
+      "address": "ram:5696",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:5693",
+      "stop": "ram:5696",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:5693  PUSH AF",
+    "ram:5694  LD C,0x1d",
+    "ram:5696  CALL 0x0ff0"
+  ]
+}

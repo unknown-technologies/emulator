@@ -1,0 +1,59 @@
+{
+  "address": "ram:79fb",
+  "name": "FUN_ram_79fb",
+  "signature": "undefined FUN_ram_79fb(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_79fb(void)\n\n{\n  func_0x0038(0);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:6eb9",
+      "name": "FUN_ram_6eb9",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x7a00, 67, 0)",
+      "address": "ram:7a00",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38, 8)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x7a00, 68, 1)",
+      "address": "ram:7a00",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:79fc",
+      "stop": "ram:7a00",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:79fb  NOP",
+    "ram:79fc  INC B",
+    "ram:79fd  NOP",
+    "ram:79fe  SUB A",
+    "ram:79ff  NOP",
+    "ram:7a00  RST 0x0038"
+  ]
+}

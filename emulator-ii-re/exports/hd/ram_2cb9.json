@@ -1,0 +1,66 @@
+{
+  "address": "ram:2cb9",
+  "name": "thunk_FUN_ram_2cda",
+  "signature": "undefined thunk_FUN_ram_2cda(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": true,
+  "decompiled": "\nvoid thunk_FUN_ram_2cda(void)\n\n{\n  FUN_ram_2f0b(1,0xb,0x54bb);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2ce2, 4, 0)",
+      "address": "ram:2ce2",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2f0b, 8)",
+        "(const, 0x1, 1)",
+        "(const, 0xb, 2)",
+        "(const, 0x54bb, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2ce2, 5, 1)",
+      "address": "ram:2ce2",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2cb9",
+      "stop": "ram:2ce2",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2cb9  JR 0x2cda"
+  ]
+}

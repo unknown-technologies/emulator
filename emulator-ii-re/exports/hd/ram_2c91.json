@@ -1,0 +1,119 @@
+{
+  "address": "ram:2c91",
+  "name": "FUN_ram_2c91",
+  "signature": "undefined FUN_ram_2c91(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_2c91(void)\n\n{\n  FUN_ram_2ec4();\n                    /* WARNING: Subroutine does not return */\n  FUN_ram_0ff0(uRam54e9);\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:72b3",
+      "name": "FUN_ram_72b3",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2ec4",
+      "name": "FUN_ram_2ec4"
+    },
+    {
+      "addr": "ram:0ff0",
+      "name": "FUN_ram_0ff0"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x2c91, 2, 1)",
+      "address": "ram:2c91",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2ec4, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c91, 25, 0)",
+      "address": "ram:2c91",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x54e9, 1)",
+      "inputs": [
+        "(ram, 0x54e9, 1)",
+        "(const, 0x2, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c98, 7, 3)",
+      "address": "ram:2c98",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xff0, 8)",
+        "(ram, 0x54e9, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c98, 9, 5)",
+      "address": "ram:2c98",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c98, 26, 2)",
+      "address": "ram:2c98",
+      "opcode": "INDIRECT",
+      "output": "(ram, 0x54e9, 1)",
+      "inputs": [
+        "(ram, 0x54e9, 1)",
+        "(const, 0x7, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x2c98, 27, 4)",
+      "address": "ram:2c98",
+      "opcode": "COPY",
+      "output": "(ram, 0x54e9, 1)",
+      "inputs": [
+        "(ram, 0x54e9, 1)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:2c91",
+      "stop": "ram:2c98",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:2c91  CALL 0x2ec4",
+    "ram:2c94  LD A,(0x54e9)",
+    "ram:2c97  LD C,A",
+    "ram:2c98  CALL 0x0ff0"
+  ]
+}
