@@ -1,0 +1,289 @@
+{
+  "address": "ram:0fdb",
+  "name": "FUN_ram_0fdb",
+  "signature": "undefined FUN_ram_0fdb(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\n/* WARNING: Control flow encountered bad instruction data */\n\nvoid FUN_ram_0fdb(byte param_1,short param_2,short param_3,short param_4)\n\n{\n  byte in_F;\n  \n  if ((in_F >> 6 & 1) != 0) {\n                    /* WARNING: Could not recover jumptable at 0x0fde. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n    (*(code *)(param_2 + -1))();\n    return;\n  }\n  param_1 = param_1 & *(byte *)(param_4 + -0x51);\n  *(byte *)(param_3 + 0x48) = param_1;\n  *(undefined1 *)(param_3 + 0x60) = 0;\n  if ((param_1 & 0x20) != 0) {\n                    /* WARNING: Bad instruction - Truncating control flow here */\n    halt_baddata();\n  }\n                    /* WARNING: Bad instruction - Truncating control flow here */\n  halt_baddata();\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:0020",
+      "name": "RST4",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:0020",
+      "name": "RST4",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:0066",
+      "name": "NMI_ISR",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:0066",
+      "name": "NMI_ISR",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0xfa1, 10, 0)",
+      "address": "ram:0fa1",
+      "opcode": "INT_ADD",
+      "output": "(unique, 0xc000, 2)",
+      "inputs": [
+        "(register, 0x46, 2)",
+        "(const, 0xffaf, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa1, 20, 1)",
+      "address": "ram:0fa1",
+      "opcode": "LOAD",
+      "output": "(unique, 0xc100, 1)",
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(unique, 0xc000, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa1, 21, 2)",
+      "address": "ram:0fa1",
+      "opcode": "INT_AND",
+      "output": "(unique, 0x1e900, 1)",
+      "inputs": [
+        "(register, 0x1, 1)",
+        "(unique, 0xc100, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa4, 42, 3)",
+      "address": "ram:0fa4",
+      "opcode": "INT_ADD",
+      "output": "(unique, 0xc300, 2)",
+      "inputs": [
+        "(register, 0x48, 2)",
+        "(const, 0x48, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa4, 44, 4)",
+      "address": "ram:0fa4",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(unique, 0xc300, 2)",
+        "(unique, 0x1e900, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa7, 45, 5)",
+      "address": "ram:0fa7",
+      "opcode": "INT_ADD",
+      "output": "(unique, 0xc300, 2)",
+      "inputs": [
+        "(register, 0x48, 2)",
+        "(const, 0x60, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfa7, 47, 6)",
+      "address": "ram:0fa7",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(unique, 0xc300, 2)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfab, 50, 7)",
+      "address": "ram:0fab",
+      "opcode": "INT_AND",
+      "output": "(unique, 0x49900, 1)",
+      "inputs": [
+        "(unique, 0x1e900, 1)",
+        "(const, 0x20, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfab, 51, 8)",
+      "address": "ram:0fab",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x49a00, 1)",
+      "inputs": [
+        "(unique, 0x49900, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfad, 62, 9)",
+      "address": "ram:0fad",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x37b6, 1)",
+        "(unique, 0x49a00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfdb, 0, 0)",
+      "address": "ram:0fdb",
+      "opcode": "INT_ADD",
+      "output": "(register, 0x6, 2)",
+      "inputs": [
+        "(register, 0x6, 2)",
+        "(const, 0xffff, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfdc, 1, 1)",
+      "address": "ram:0fdc",
+      "opcode": "INT_RIGHT",
+      "output": "(unique, 0xe800, 1)",
+      "inputs": [
+        "(register, 0x0, 1)",
+        "(const, 0x6, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfdc, 2, 2)",
+      "address": "ram:0fdc",
+      "opcode": "INT_AND",
+      "output": "(unique, 0xe900, 1)",
+      "inputs": [
+        "(unique, 0xe800, 1)",
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfdc, 3, 3)",
+      "address": "ram:0fdc",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0xeb00, 1)",
+      "inputs": [
+        "(unique, 0xe900, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfdc, 4, 4)",
+      "address": "ram:0fdc",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfa1, 1)",
+        "(unique, 0xeb00, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfde, 9, 0)",
+      "address": "ram:0fde",
+      "opcode": "CALLIND",
+      "output": null,
+      "inputs": [
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xfde, 67, 1)",
+      "address": "ram:0fde",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x37b6, 66, 0)",
+      "address": "ram:37b6",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x37bf, 65, 0)",
+      "address": "ram:37bf",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:0fdb",
+      "stop": "ram:0fdc",
+      "out": [
+        4,
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:0fa1",
+      "stop": "ram:0fad",
+      "out": [
+        3,
+        2
+      ],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:37b6",
+      "stop": "ram:37b6",
+      "out": [],
+      "in": [
+        1
+      ]
+    },
+    {
+      "index": 3,
+      "start": "ram:0fb0",
+      "stop": "ram:37bf",
+      "out": [],
+      "in": [
+        1
+      ]
+    },
+    {
+      "index": 4,
+      "start": "ram:0fde",
+      "stop": "ram:0fde",
+      "out": [],
+      "in": [
+        0
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:0fa1  AND (IX-0x51)",
+    "ram:0fa4  LD (IY+0x48),A",
+    "ram:0fa7  LD (IY+0x60),0x0",
+    "ram:0fab  BIT 0x5,A",
+    "ram:0fad  JP Z,0x37b6",
+    "ram:0fb0  LD HL,(0x202f)",
+    "ram:0fb3  JP 0x37bf",
+    "ram:0fdb  DEC HL",
+    "ram:0fdc  JR NZ,0x0fa1",
+    "ram:0fde  JP (HL)"
+  ]
+}

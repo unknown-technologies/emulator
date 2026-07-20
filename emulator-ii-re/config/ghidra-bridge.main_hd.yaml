@@ -1,0 +1,13 @@
+# Target: MAIN segment of the hard-disk OS image (EMUIIOS31HD_main.bin),
+# file bytes [0x1C00, 0x11C00) of EMUIIOS31HD.E2O, 13 functions found by
+# Ghidra's default auto-analysis (fewer than main_fd's 83 -- the HD variant
+# likely needs more analysis seeding; see docs/findings.md).
+# Copy this over ../ghidra-bridge.yaml to make it the active target.
+ghidra:
+  install_dir: ""
+  project_dir: "work/project"
+  project_name: "EmulatorII"
+  program_name: "EMUIIOS31HD_main.bin"
+
+paths:
+  export_dir: "exports/main_hd"

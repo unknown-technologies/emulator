@@ -1,0 +1,64 @@
+{
+  "address": "ram:43ea",
+  "name": "FUN_ram_43ea",
+  "signature": "undefined FUN_ram_43ea(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_43ea(undefined2 param_1)\n\n{\n  uRam4400 = param_1;\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:6da2",
+      "name": "FUN_ram_6da2",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x43eb, 1, 0)",
+      "address": "ram:43eb",
+      "opcode": "COPY",
+      "output": "(ram, 0x4400, 2)",
+      "inputs": [
+        "(register, 0x6, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x43ee, 4, 2)",
+      "address": "ram:43ee",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x43ee, 6, 1)",
+      "address": "ram:43ee",
+      "opcode": "COPY",
+      "output": "(ram, 0x4400, 2)",
+      "inputs": [
+        "(ram, 0x4400, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:43ea",
+      "stop": "ram:43ee",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:43ea  LD B,D",
+    "ram:43eb  LD (0x4400),HL",
+    "ram:43ee  RET"
+  ]
+}

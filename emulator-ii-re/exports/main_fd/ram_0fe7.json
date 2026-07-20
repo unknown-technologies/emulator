@@ -1,0 +1,141 @@
+{
+  "address": "ram:0fe7",
+  "name": "FUN_ram_0fe7",
+  "signature": "noreturn undefined FUN_ram_0fe7(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_0fe7(void)\n\n{\n  func_0x5397(3,0x5760);\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:6fe0",
+      "name": "FUN_ram_6fe0",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:6fe0",
+      "name": "FUN_ram_6fe0",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:2eab",
+      "name": "FUN_ram_2eab",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:4841",
+      "name": "FUN_ram_4841",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:4841",
+      "name": "FUN_ram_4841",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:2cea",
+      "name": "FUN_ram_2cea",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:2a30",
+      "name": "FUN_ram_2a30",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:3671",
+      "name": "FUN_ram_3671",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5962",
+      "name": "FUN_ram_5962",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:628f",
+      "name": "FUN_ram_628f",
+      "ref_type": "CONDITIONAL_JUMP"
+    },
+    {
+      "addr": "ram:6c55",
+      "name": "FUN_ram_6c55",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:803e",
+      "name": "FUN_ram_803e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5b80",
+      "name": "FUN_ram_5b80",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5b80",
+      "name": "FUN_ram_5b80",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:cd76",
+      "name": "FUN_ram_cd76",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:80d2",
+      "name": "FUN_ram_80d2",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:6d77",
+      "name": "FUN_ram_6d77",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:6e0f",
+      "name": "FUN_ram_6e0f",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0xfee, 5, 0)",
+      "address": "ram:0fee",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x5397, 8)",
+        "(const, 0x3, 1)",
+        "(const, 0x5760, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0xff2, 15, 1)",
+      "address": "ram:0ff2",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:0fe7",
+      "stop": "ram:0ff2",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:0fe7  LD IY,0x5760",
+    "ram:0feb  LD A,D"
+  ]
+}

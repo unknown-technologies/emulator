@@ -1,0 +1,70 @@
+{
+  "address": "ram:6da2",
+  "name": "FUN_ram_6da2",
+  "signature": "undefined FUN_ram_6da2(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_6da2(void)\n\n{\n  func_0x0038(0xe);\n  FUN_ram_43ea();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:803e",
+      "name": "FUN_ram_803e",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:43ea",
+      "name": "FUN_ram_43ea"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x6da4, 3, 0)",
+      "address": "ram:6da4",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x38, 8)",
+        "(const, 0xe, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6da5, 4, 1)",
+      "address": "ram:6da5",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x43ea, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x6da5, 5, 2)",
+      "address": "ram:6da5",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 8)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:6da2",
+      "stop": "ram:6da5",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:6da2  LD L,0xe",
+    "ram:6da4  RST 0x0038",
+    "ram:6da5  JP 0x43ea"
+  ]
+}

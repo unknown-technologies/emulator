@@ -1,0 +1,90 @@
+{
+  "address": "ram:5491",
+  "name": "FUN_ram_5491",
+  "signature": "undefined FUN_ram_5491(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_5491(void)\n\n{\n  FUN_ram_2cea();\n  FUN_ram_2c9b(0x72ef);\n  FUN_ram_52bf();\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:54e4",
+      "name": "FUN_ram_54e4",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:2cea",
+      "name": "FUN_ram_2cea"
+    },
+    {
+      "addr": "ram:2c9b",
+      "name": "FUN_ram_2c9b"
+    },
+    {
+      "addr": "ram:52bf",
+      "name": "FUN_ram_52bf"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x5491, 2, 0)",
+      "address": "ram:5491",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2cea, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x5498, 6, 1)",
+      "address": "ram:5498",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x2c9b, 8)",
+        "(const, 0x72ef, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x549b, 9, 2)",
+      "address": "ram:549b",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0x52bf, 8)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x54a0, 14, 3)",
+      "address": "ram:54a0",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:5491",
+      "stop": "ram:54a0",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:5491  CALL 0x2cea",
+    "ram:5494  LD IY,0x72ef",
+    "ram:5498  CALL 0x2c9b",
+    "ram:549b  CALL 0x52bf",
+    "ram:549e  POP IY",
+    "ram:54a0  RET"
+  ]
+}

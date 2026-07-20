@@ -1,0 +1,72 @@
+{
+  "address": "ram:80d2",
+  "name": "FUN_ram_80d2",
+  "signature": "undefined FUN_ram_80d2(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_80d2(undefined1 *param_1,undefined1 param_2)\n\n{\n  *param_1 = param_2;\n                    /* WARNING: Subroutine does not return */\n  FUN_ram_0fe7(0x73cc);\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:cd76",
+      "name": "FUN_ram_cd76",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [
+    {
+      "addr": "ram:0fe7",
+      "name": "FUN_ram_0fe7"
+    }
+  ],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x80d2, 0, 0)",
+      "address": "ram:80d2",
+      "opcode": "STORE",
+      "output": null,
+      "inputs": [
+        "(const, 0x191, 4)",
+        "(register, 0x6, 2)",
+        "(register, 0x4, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x80d7, 4, 1)",
+      "address": "ram:80d7",
+      "opcode": "CALL",
+      "output": null,
+      "inputs": [
+        "(ram, 0xfe7, 8)",
+        "(const, 0x73cc, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x80d7, 6, 2)",
+      "address": "ram:80d7",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x1, 4)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:80d2",
+      "stop": "ram:80d7",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:80d2  LD (HL),E",
+    "ram:80d3  LD IY,0x73cc",
+    "ram:80d7  CALL 0x0fe7"
+  ]
+}

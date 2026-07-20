@@ -1,0 +1,28 @@
+{
+  "functions": {
+    "00000ff0": {
+      "address": "0x0ff0",
+      "class_name": "",
+      "function_name": "FUN_ram_0ff0",
+      "success": true,
+      "rounds_used": 1,
+      "verdict": "PASS",
+      "validation_verdict": "UNKNOWN",
+      "parity_status": "green",
+      "timestamp": "2026-07-20T16:28:12"
+    }
+  },
+  "runs": [
+    {
+      "address": "0x0ff0",
+      "class_name": "",
+      "function_name": "FUN_ram_0ff0",
+      "success": true,
+      "rounds_used": 1,
+      "verdict": "PASS",
+      "validation_verdict": "UNKNOWN",
+      "parity_status": "green",
+      "timestamp": "2026-07-20T16:28:12"
+    }
+  ]
+}

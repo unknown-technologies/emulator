@@ -1,0 +1,80 @@
+{
+  "ram:0000": {
+    "name": "RST0",
+    "address": "ram:0000",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0008": {
+    "name": "RST1",
+    "address": "ram:0008",
+    "num_callers": 0,
+    "num_callees": 1
+  },
+  "ram:0018": {
+    "name": "RST3",
+    "address": "ram:0018",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0020": {
+    "name": "RST4",
+    "address": "ram:0020",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0028": {
+    "name": "RST5",
+    "address": "ram:0028",
+    "num_callers": 0,
+    "num_callees": 0
+  },
+  "ram:0030": {
+    "name": "RST6",
+    "address": "ram:0030",
+    "num_callers": 0,
+    "num_callees": 3
+  },
+  "ram:0ff0": {
+    "name": "FUN_ram_0ff0",
+    "address": "ram:0ff0",
+    "num_callers": 2,
+    "num_callees": 1
+  },
+  "ram:4421": {
+    "name": "FUN_ram_4421",
+    "address": "ram:4421",
+    "num_callers": 2,
+    "num_callees": 0
+  },
+  "ram:4478": {
+    "name": "FUN_ram_4478",
+    "address": "ram:4478",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:457e": {
+    "name": "FUN_ram_457e",
+    "address": "ram:457e",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:46a5": {
+    "name": "FUN_ram_46a5",
+    "address": "ram:46a5",
+    "num_callers": 1,
+    "num_callees": 1
+  },
+  "ram:53c2": {
+    "name": "FUN_ram_53c2",
+    "address": "ram:53c2",
+    "num_callers": 1,
+    "num_callees": 0
+  },
+  "ram:6c07": {
+    "name": "thunk_FUN_ram_0ff0",
+    "address": "ram:6c07",
+    "num_callers": 2,
+    "num_callees": 0
+  }
+}

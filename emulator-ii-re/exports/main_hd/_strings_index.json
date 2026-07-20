@@ -1,0 +1,207 @@
+{
+  "null": [
+    "ram:1c7c"
+  ],
+  "preset": [
+    "ram:1c7c"
+  ],
+  "overwrite?": [
+    "ram:3885"
+  ],
+  "y/n": [
+    "ram:3885"
+  ],
+  "seq": [
+    "ram:86bc"
+  ],
+  "define": [
+    "ram:86bc"
+  ],
+  "[1-4]": [
+    "ram:86bc"
+  ],
+  "erase": [
+    "ram:8bf5"
+  ],
+  "prese": [
+    "ram:8bf5"
+  ],
+  "macintosh": [
+    "ram:9b54"
+  ],
+  "continue?": [
+    "ram:b4c5",
+    "ram:d0c5"
+  ],
+  "[y/n]": [
+    "ram:b4c5",
+    "ram:d0c5"
+  ],
+  "fairvoice": [
+    "ram:ef7b"
+  ],
+  "finger#1": [
+    "ram:ef9b"
+  ],
+  "dx7tub": [
+    "ram:efbb"
+  ],
+  "erupt": [
+    "ram:efbb"
+  ],
+  "mind": [
+    "ram:efdb"
+  ],
+  "side": [
+    "ram:effb"
+  ],
+  "picture": [
+    "ram:f01b"
+  ],
+  "drm": [
+    "ram:f01b"
+  ],
+  "percbelldang": [
+    "ram:f03b"
+  ],
+  "nasty": [
+    "ram:f05b"
+  ],
+  "split": [
+    "ram:f05b"
+  ],
+  "radio": [
+    "ram:f07b"
+  ],
+  "dogs": [
+    "ram:f07b"
+  ],
+  "unreal": [
+    "ram:f09b"
+  ],
+  "world": [
+    "ram:f09b"
+  ],
+  "freedom": [
+    "ram:f0bb"
+  ],
+  "strengthsplt": [
+    "ram:f0db"
+  ],
+  "mad": [
+    "ram:f0fb"
+  ],
+  "clav": [
+    "ram:f0fb"
+  ],
+  "asylum": [
+    "ram:f11b"
+  ],
+  "passion": [
+    "ram:f13b"
+  ],
+  "alien": [
+    "ram:f15b"
+  ],
+  "voices": [
+    "ram:f15b",
+    "ram:f2db"
+  ],
+  "arp": [
+    "ram:f17b"
+  ],
+  "chorus": [
+    "ram:f17b"
+  ],
+  "piccolos": [
+    "ram:f1bb"
+  ],
+  "vsw": [
+    "ram:f1bb"
+  ],
+  "d5o": [
+    "ram:f1db",
+    "ram:f1fb"
+  ],
+  "nitemare": [
+    "ram:f1db"
+  ],
+  "asphalt": [
+    "ram:f1fb"
+  ],
+  "minifat": [
+    "ram:f21b"
+  ],
+  "minithunder": [
+    "ram:f23b"
+  ],
+  "miniround": [
+    "ram:f25b"
+  ],
+  "marktreecomp": [
+    "ram:f27b"
+  ],
+  "chime": [
+    "ram:f29b"
+  ],
+  "set": [
+    "ram:f29b"
+  ],
+  "string": [
+    "ram:f2bb"
+  ],
+  "pompouschoir": [
+    "ram:f2fb"
+  ],
+  "twilight1": [
+    "ram:f33b"
+  ],
+  "survivorplus": [
+    "ram:f35b"
+  ],
+  "hornsus1": [
+    "ram:f37b"
+  ],
+  "bonetrmphorn": [
+    "ram:f39b"
+  ],
+  "shultzie": [
+    "ram:f3db"
+  ],
+  "fairlt": [
+    "ram:f3fb"
+  ],
+  "tset": [
+    "ram:f3fb"
+  ],
+  "orch": [
+    "ram:f41b"
+  ],
+  "midi": [
+    "ram:f41b"
+  ],
+  "orchs": [
+    "ram:f43b"
+  ],
+  "midi#3": [
+    "ram:f43b"
+  ],
+  "orchesmidi#4": [
+    "ram:f45b"
+  ],
+  "hammond": [
+    "ram:f49b"
+  ],
+  "wall": [
+    "ram:f4db"
+  ],
+  "street": [
+    "ram:f4db"
+  ],
+  "dreams#1": [
+    "ram:f4fb"
+  ],
+  "accidents": [
+    "ram:f51b"
+  ]
+}

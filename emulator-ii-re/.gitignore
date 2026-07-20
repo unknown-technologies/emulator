@@ -1,0 +1,9 @@
+# Regenerable by scripts/setup.sh / scripts/import_images.sh -- not checked in.
+/tools/
+/.venv/
+/work/
+/.ghidra-install-dir
+/.ghidra-bridge.yaml
+/.cache/
+*.pyc
+__pycache__/

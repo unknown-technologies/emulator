@@ -1,0 +1,171 @@
+{
+  "address": "ram:4421",
+  "name": "FUN_ram_4421",
+  "signature": "undefined FUN_ram_4421(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_4421(void)\n\n{\n  if ((DAT_ram_98c1 & 8) != 0) {\n    puRam442b = (undefined1 *)0x42e8;\n    return;\n  }\n  puRam442b = &LAB_ram_4235;\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:0008",
+      "name": "RST1",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:0008",
+      "name": "RST1",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x4424, 5, 0)",
+      "address": "ram:4424",
+      "opcode": "INT_AND",
+      "output": "(unique, 0x4a400, 1)",
+      "inputs": [
+        "(ram, 0x98c1, 1)",
+        "(const, 0x8, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4424, 6, 1)",
+      "address": "ram:4424",
+      "opcode": "INT_EQUAL",
+      "output": "(unique, 0x4a500, 1)",
+      "inputs": [
+        "(unique, 0x4a400, 1)",
+        "(const, 0x0, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4426, 17, 2)",
+      "address": "ram:4426",
+      "opcode": "CBRANCH",
+      "output": null,
+      "inputs": [
+        "(ram, 0x442f, 1)",
+        "(unique, 0x4a500, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x442b, 19, 0)",
+      "address": "ram:442b",
+      "opcode": "COPY",
+      "output": "(ram, 0x442b, 2)",
+      "inputs": [
+        "(const, 0x42e8, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x442e, 22, 3)",
+      "address": "ram:442e",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x442e, 32, 1)",
+      "address": "ram:442e",
+      "opcode": "COPY",
+      "output": "(ram, 0x442b, 2)",
+      "inputs": [
+        "(ram, 0x442b, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x442e, 34, 2)",
+      "address": "ram:442e",
+      "opcode": "COPY",
+      "output": "(ram, 0x98c1, 1)",
+      "inputs": [
+        "(ram, 0x98c1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4432, 24, 0)",
+      "address": "ram:4432",
+      "opcode": "COPY",
+      "output": "(ram, 0x442b, 2)",
+      "inputs": [
+        "(const, 0x4235, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4435, 27, 3)",
+      "address": "ram:4435",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4435, 33, 1)",
+      "address": "ram:4435",
+      "opcode": "COPY",
+      "output": "(ram, 0x442b, 2)",
+      "inputs": [
+        "(ram, 0x442b, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x4435, 35, 2)",
+      "address": "ram:4435",
+      "opcode": "COPY",
+      "output": "(ram, 0x98c1, 1)",
+      "inputs": [
+        "(ram, 0x98c1, 1)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:4421",
+      "stop": "ram:4426",
+      "out": [
+        2,
+        1
+      ],
+      "in": []
+    },
+    {
+      "index": 1,
+      "start": "ram:442f",
+      "stop": "ram:4435",
+      "out": [],
+      "in": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "start": "ram:4428",
+      "stop": "ram:442e",
+      "out": [],
+      "in": [
+        0
+      ]
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:4421  LD HL,0x98c1",
+    "ram:4424  BIT 0x3,(HL)",
+    "ram:4426  JR Z,0x442f",
+    "ram:4428  LD HL,0x42e8",
+    "ram:442b  LD (0x442b),HL",
+    "ram:442e  RET",
+    "ram:442f  LD HL,0x4235",
+    "ram:4432  LD (0x442b),HL",
+    "ram:4435  RET"
+  ]
+}

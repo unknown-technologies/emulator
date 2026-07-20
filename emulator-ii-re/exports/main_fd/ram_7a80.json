@@ -1,0 +1,74 @@
+{
+  "address": "ram:7a80",
+  "name": "FUN_ram_7a80",
+  "signature": "undefined FUN_ram_7a80(void)",
+  "calling_convention": "unknown",
+  "return_type": "undefined",
+  "parameter_count": 0,
+  "is_thunk": false,
+  "decompiled": "\nvoid FUN_ram_7a80(void)\n\n{\n  DAT_ram_2555 = 1;\n  return;\n}\n\n",
+  "callers": [
+    {
+      "addr": "ram:4841",
+      "name": "FUN_ram_4841",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5309",
+      "name": "FUN_ram_5309",
+      "ref_type": "UNCONDITIONAL_CALL"
+    },
+    {
+      "addr": "ram:5309",
+      "name": "FUN_ram_5309",
+      "ref_type": "UNCONDITIONAL_CALL"
+    }
+  ],
+  "callees": [],
+  "data_refs": [],
+  "pcode": [
+    {
+      "seq": "(ram, 0x7a82, 1, 0)",
+      "address": "ram:7a82",
+      "opcode": "COPY",
+      "output": "(ram, 0x2555, 1)",
+      "inputs": [
+        "(const, 0x1, 1)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x7a85, 4, 2)",
+      "address": "ram:7a85",
+      "opcode": "RETURN",
+      "output": null,
+      "inputs": [
+        "(const, 0x0, 2)"
+      ]
+    },
+    {
+      "seq": "(ram, 0x7a85, 6, 1)",
+      "address": "ram:7a85",
+      "opcode": "COPY",
+      "output": "(ram, 0x2555, 1)",
+      "inputs": [
+        "(ram, 0x2555, 1)"
+      ]
+    }
+  ],
+  "cfg": [
+    {
+      "index": 0,
+      "start": "ram:7a80",
+      "stop": "ram:7a85",
+      "out": [],
+      "in": []
+    }
+  ],
+  "pcode_errors": [],
+  "cfg_errors": [],
+  "assembly": [
+    "ram:7a80  LD A,0x1",
+    "ram:7a82  LD (0x2555),A",
+    "ram:7a85  RET"
+  ]
+}

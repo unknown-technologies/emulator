@@ -1,0 +1,338 @@
+{
+  "ram:1c7c": {
+    "address": "ram:1c7c",
+    "value": "NULL PRESET ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:3885": {
+    "address": "ram:3885",
+    "value": "Overwrite? Y/N",
+    "length": 14,
+    "type": "string",
+    "references": []
+  },
+  "ram:86bc": {
+    "address": "ram:86bc",
+    "value": "Seq Define [1-4]\r",
+    "length": 17,
+    "type": "string",
+    "references": []
+  },
+  "ram:8bf5": {
+    "address": "ram:8bf5",
+    "value": "Erase Prese",
+    "length": 11,
+    "type": "string",
+    "references": []
+  },
+  "ram:9b54": {
+    "address": "ram:9b54",
+    "value": "Macintosh",
+    "length": 9,
+    "type": "string",
+    "references": []
+  },
+  "ram:b4c5": {
+    "address": "ram:b4c5",
+    "value": "Continue?  [Y/N]",
+    "length": 16,
+    "type": "string",
+    "references": []
+  },
+  "ram:d0c5": {
+    "address": "ram:d0c5",
+    "value": "Continue?  [Y/N]",
+    "length": 16,
+    "type": "string",
+    "references": []
+  },
+  "ram:ef7b": {
+    "address": "ram:ef7b",
+    "value": "FairVoice   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:ef9b": {
+    "address": "ram:ef9b",
+    "value": "FINGER#1    ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:efbb": {
+    "address": "ram:efbb",
+    "value": "DX7TUB ERUPT",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:efdb": {
+    "address": "ram:efdb",
+    "value": "MY MIND     ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:effb": {
+    "address": "ram:effb",
+    "value": "A SIDE OF ME",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f01b": {
+    "address": "ram:f01b",
+    "value": "PICTURE DRM ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f03b": {
+    "address": "ram:f03b",
+    "value": "PERCBELLDANG",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f05b": {
+    "address": "ram:f05b",
+    "value": "NASTY SPLIT ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f07b": {
+    "address": "ram:f07b",
+    "value": "RADIO DOGS  ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f09b": {
+    "address": "ram:f09b",
+    "value": "UNREAL WORLD",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f0bb": {
+    "address": "ram:f0bb",
+    "value": "FREEDOM     ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f0db": {
+    "address": "ram:f0db",
+    "value": "STRENGTHSPLT",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f0fb": {
+    "address": "ram:f0fb",
+    "value": "MAD CLAV    ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f11b": {
+    "address": "ram:f11b",
+    "value": "ASYLUM #1   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f13b": {
+    "address": "ram:f13b",
+    "value": "PASSION     ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f15b": {
+    "address": "ram:f15b",
+    "value": "ALIEN VOICES",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f17b": {
+    "address": "ram:f17b",
+    "value": "Arp 2 Chorus",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f1bb": {
+    "address": "ram:f1bb",
+    "value": "PICCOLOS VSW",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f1db": {
+    "address": "ram:f1db",
+    "value": "D5O nitemare",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f1fb": {
+    "address": "ram:f1fb",
+    "value": "D5O ASPHALT ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f21b": {
+    "address": "ram:f21b",
+    "value": "MINIFAT     ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f23b": {
+    "address": "ram:f23b",
+    "value": "MINITHUNDER ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f25b": {
+    "address": "ram:f25b",
+    "value": "MINIROUND   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f27b": {
+    "address": "ram:f27b",
+    "value": "MarkTreeComp",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f29b": {
+    "address": "ram:f29b",
+    "value": "Chime Set   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f2bb": {
+    "address": "ram:f2bb",
+    "value": "12 STRING   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f2db": {
+    "address": "ram:f2db",
+    "value": "Voices #1   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f2fb": {
+    "address": "ram:f2fb",
+    "value": "PompousChoir",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f33b": {
+    "address": "ram:f33b",
+    "value": "TWILIGHT1   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f35b": {
+    "address": "ram:f35b",
+    "value": "SURVIVORPLUS",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f37b": {
+    "address": "ram:f37b",
+    "value": "LE HORNSUS1 ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f39b": {
+    "address": "ram:f39b",
+    "value": "BONEtrmpHORN",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f3db": {
+    "address": "ram:f3db",
+    "value": "SHULTZIE    ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f3fb": {
+    "address": "ram:f3fb",
+    "value": "FAIRLT TSET ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f41b": {
+    "address": "ram:f41b",
+    "value": "Orch Midi #1",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f43b": {
+    "address": "ram:f43b",
+    "value": "Orchs Midi#3",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f45b": {
+    "address": "ram:f45b",
+    "value": "OrchesMidi#4",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f49b": {
+    "address": "ram:f49b",
+    "value": "Hammond B3  ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f4db": {
+    "address": "ram:f4db",
+    "value": "WALL STREET ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f4fb": {
+    "address": "ram:f4fb",
+    "value": "IN DREAMS#1 ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  },
+  "ram:f51b": {
+    "address": "ram:f51b",
+    "value": "ACCIDENTS   ",
+    "length": 12,
+    "type": "string",
+    "references": []
+  }
+}
